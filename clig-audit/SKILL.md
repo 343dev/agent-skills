@@ -1,82 +1,156 @@
 ---
 name: clig-audit
-description: Audit an existing CLI codebase against the Command Line Interface Guidelines and produce an evidence-based Markdown report without changing code.
+description: Audit an existing CLI against the Command Line Interface Guidelines. Produce an evidence-based Markdown report without code changes.
 disable-model-invocation: true
 ---
 
-# CLIG Audit
+# CLIG audit
 
-Audit the CLI against the complete CLIG snapshot bundled with this skill. No network access is required to obtain the guidelines. The only final artifact is a Markdown report: recommend fixes, but do not implement them.
+Audit against the complete local CLIG snapshot.
+The guidelines require no network access.
+Deliver only a Markdown report with recommendations, not implemented fixes.
 
 ## 1. Establish scope
 
-Use the project, commands, and report path supplied by the user. By default, audit the current project and write `clig-audit-report.md` in its root. If the file exists, choose an unused numeric suffix. Ask for clarification when a workspace contains multiple independent applications and the target is unclear.
+Use the requested project, commands, and report path.
+Default to the current project and root `clig-audit-report.md`.
+If that file exists, choose an unused numeric suffix.
+For multiple independent applications with an unclear target, ask for clarification.
 
-Read project instructions, manifests, and launch/test documentation. Record the revision when available, initial working-tree state, platform, and environment limitations. Do not modify source code, tests, configuration, dependencies, lockfiles, or Git state. Run temporary probes and builds outside the working tree or in an isolated copy. Do not revert pre-existing changes.
+Read project instructions, manifests, and launch/test documentation.
+Record available revision, initial working-tree state, platform, and limitations.
+Keep source, tests, configuration, dependencies, lockfiles, Git state, and pre-existing changes unchanged.
+Run temporary probes/builds outside the working tree or in an isolated copy.
 
-Locate public entry points, command/subcommand registration, flags, the CLI framework and its version, handlers, shared output/error wrappers, configuration loading, prompts, lifecycle code, and tests. Include shell wrappers and child processes. Separate conventional CLI behavior from full-screen TUI internals: CLIG does not cover full-screen terminal interfaces.
+Map entry point → parser → hooks → handler → output/error/exit.
+Include every public command registration and shared or divergent paths:
 
-**Completion criterion:** map entry point → parser → hooks → handler → output/error/exit, identifying shared implementations and divergent command paths. If no CLI exists, report that limitation instead of inventing findings.
+- Flags, framework, and version.
+- Handlers and output/error wrappers.
+- Configuration loading, prompts, lifecycle, and tests.
+- Shell wrappers and child processes.
 
-## 2. Read the bundled recommendations
+Separate CLI behavior from full-screen TUI internals, which CLIG excludes.
+If no CLI exists, report that limitation without invented findings.
 
-Read [source provenance and contents](references/clig-source.md), then the Introduction, Philosophy, and Guidelines preamble in the [complete local CLIG source](references/clig.md). Read every applicable guideline section in full, including its examples, qualifications, and exceptions, using the contents index to navigate. Continue local reads when tool output is truncated. Resolve these paths relative to this skill directory, not the audited project.
+## 2. Read recommendations
 
-Use this snapshot as the authoritative audit baseline; the checklist is not a substitute. For each finding, verify the recommendation against the local text. Record the pinned revision and snapshot retrieval date from the provenance file, separately from the audit date. Cite the section name and pinned source; canonical https://clig.dev links are optional conveniences, not dependencies. Do not invent quotations or link anchors.
+Resolve skill links relative to this directory, not the audited project.
 
-Do not fetch CLIG, check freshness, or follow external further-reading/media links during an audit. Refresh the snapshot only when the user explicitly requests a skill update, following the provenance file's refresh instructions. If bundled files are missing or unreadable, disclose an incomplete skill installation instead of silently falling back to the network or memory.
+1. Read [source provenance and contents](references/clig-source.md).
+2. Read Introduction, Philosophy, and the Guidelines preamble in the [complete local source](references/clig.md).
+3. Read every applicable section in full, with examples, qualifications, and exceptions.
+   Use the contents index.
+   Continue reads after truncated output.
 
-CLIG is guidance, not a mandatory standard: The Basics establishes essentials, while other sections include improvements and qualifications. Distinguish clear discrepancies with applicable recommendations from optional improvements and justified project trade-offs. Severity measures consequences, not the strength of a quotation.
+Use the snapshot as authoritative, not the checklist.
+Compare every finding with its recommendation in the local text.
+Record pinned revision and retrieval date from the provenance file, separately from audit date.
+Cite section names and pinned source without invented quotations or anchors.
+Canonical https://clig.dev links are optional, not retrieval dependencies.
 
-**Completion criterion:** the baseline revision is recorded and the applicable local source sections have been read, or an incomplete-installation limitation is explicit.
+During audits, omit CLIG freshness checks, CLIG retrieval, and external media/further-reading access.
+Refresh only on an explicit skill-update request, through the provenance instructions.
+If files are missing or unreadable, disclose incomplete installation instead of substitution from memory or network.
 
-## 3. Trace actual behavior
+CLIG is guidance, not a mandatory standard.
+The Basics establishes essentials.
+Other sections contain improvements and qualifications.
+Separate clear discrepancies, optional improvements, and justified project trade-offs.
+Rate consequences, not quotation strength.
 
-Read the [audit checklist](references/checklist.md) and investigate every applicable aspect. It is a research map, not an automatic list of violations. Track checked, unverified, and inapplicable aspects in working notes. Omit inapplicable items from the report; disclose applicable but unverified areas as limitations.
+Completion: record the baseline revision and applicable sections read, or explicitly disclose incomplete installation.
 
-Use string searches for navigation, not conclusions. For each candidate finding, trace a reachable execution path from a public entry point to the observable outcome. Check global hooks, middleware, catches/finally blocks, logger transports, library settings, TTY branches, and child-process status propagation. Use semantic definitions/references/types, the installed dependency's source, or version-specific documentation when needed. Missing local code does not prove missing behavior: a framework or runtime may provide it.
+## 3. Trace behavior
 
-Inspect every public command registration. Shared implementations may be tested through representative commands, but investigate overrides, destructive operations, and divergent error paths separately. Disclose sampling boundaries rather than calling a sampled audit exhaustive.
+Use the [audit checklist](references/checklist.md) as an investigation map, not automatic violations.
+Investigate every applicable aspect.
+Track examined, unverified, and inapplicable areas in notes.
+Report applicable verification gaps as limitations and omit inapplicable areas.
 
-### Confirm safely through execution
+For each candidate, trace a reachable public-entry execution path to its outcome.
+Use searches for navigation, not proof.
+Examine hooks, middleware, catches/finally blocks, logger transports, library settings, TTY branches, and child-process status propagation.
+Use semantic definitions/references/types, installed dependency source, or version-specific documentation as necessary.
+Missing local code does not exclude framework/runtime behavior.
 
-When execution is feasible and helps establish behavior, use existing tests and narrow reproducible CLI invocations. Inspect startup and test scripts first: even `--help`, dependency installation, or tests may write files, access the network, or start services.
+Examine all public command registrations.
+For shared implementations, you can use representative command tests.
+Investigate overrides, destructive actions, and divergent error paths separately.
+Disclose sampling boundaries without claims of exhaustive coverage.
 
-- Use temporary fixtures, isolated HOME/XDG/config/cache locations, and dummy credentials. Build in an isolated copy when artifacts are required.
-- Do not operate on real resources, install/update software, transmit telemetry, or perform destructive actions merely to reproduce an issue. Use mocks or a local sandbox; otherwise rely on source evidence and disclose its limits.
-- Capture stdout, stderr, and the CLI's own exit status separately. Do not attribute a pipeline consumer's, timeout wrapper's, or shell wrapper's status to the CLI.
-- Compare TTY operation, redirected streams, closed stdin/EOF, and pipes where relevant. Use a PTY for terminal tests; ordinary tool runners usually are not terminals.
-- Bound execution time and output size. Send signals only to processes/groups created by the probe. Check child-process termination and temporary-resource cleanup.
-- Record each command, cwd, relevant environment/TTY conditions, outcome, and observation. Redact secrets before including evidence in the report.
+### Safe execution
 
-**Completion criterion:** every applicable aspect is investigated or marked unverified; each candidate has a proven execution path or an observation with reproduction conditions. Inability to run the CLI is not itself a CLI finding.
+If feasible and useful, use existing tests and narrow reproducible invocations.
+First examine startup/test scripts: even `--help`, installs, or tests can write files, use networks, or start services.
+
+- Use temporary fixtures, isolated HOME/XDG/config/cache locations, and dummy credentials.
+  Build artifacts in an isolated copy.
+- Do not use real resources, install/update software, transmit telemetry, or execute destructive actions merely for reproduction.
+  Use mocks or local sandboxes, otherwise source evidence with explicit limitations.
+- Capture stdout, stderr, and CLI exit status separately from pipeline consumer, timeout, and shell wrapper status.
+- Compare TTY, redirection, closed stdin/EOF, and pipes where relevant.
+  Use a PTY for terminal tests: ordinary tool runners usually are not terminals.
+- Limit time and output.
+  Signal only probe-created processes/groups.
+  Examine child termination and temporary-resource cleanup.
+- Record command, cwd, environment/TTY conditions, outcome, and observations.
+  Redact secrets from report evidence.
+
+Completion: every applicable aspect has a result or explicit verification gap.
+Each candidate requires a proven path or observation with reproduction conditions.
+Inability to run the CLI is not itself a finding.
 
 ## 4. Filter and prioritize
 
-Include a finding only with a concrete location, proven current behavior, an applicable recommendation, and an explainable impact on users or automation. Static evidence is sufficient when the execution path is unambiguous; do not present it as runtime observation. Keep hypotheses in limitations, without severity or inclusion in finding counts.
+Keep findings only with concrete location, proven behavior, applicable recommendation, and explainable user/automation impact.
+Unambiguous static paths suffice, but do not describe them as runtime observations.
+Keep hypotheses in limitations, without severity or finding counts.
+Combine one root cause into one finding with affected commands, without repetition across themes.
 
-Combine manifestations of one root cause into one finding listing affected commands. Do not repeat it under multiple themes. Do not replace a working parser/framework, rename interfaces, or recommend refactoring solely for stylistic preference. Missing JSON output, progress bars, man pages, `.env` support, or custom signal handlers is not universally a problem.
+Do not replace functional parsers/frameworks, rename interfaces, or recommend refactors for taste alone.
+Missing JSON, progress bars, man pages, `.env`, or custom signal handlers is not universally a defect.
 
-Classify findings separately from severity:
-- **Type: discrepancy** — a confirmed clear mismatch with an applicable recommendation.
-- **Type: improvement** — an optional improvement with a concrete benefit; normally severity `suggestion`.
+Classify type separately from severity:
 
-Use this audit severity scale; do not attribute it to CLIG:
-- **critical** — a confirmed path to substantial data loss/corruption, dangerous unintended action, or serious secret exposure. State conditions and scope; a flag named `password` alone is insufficient evidence for this severity.
-- **major** — substantial breakage of a normal workflow, scripting/CI, or result correctness: for example, success status on failure, contaminated machine-readable stdout, or mandatory prompts without a non-interactive path.
-- **minor** — a localized, confirmed usability/discoverability problem with a reasonable workaround that does not break the primary workflow.
-- **suggestion** — a useful optional improvement without a proven substantial defect.
+- Discrepancy: confirmed clear mismatch with applicable guidance.
+- Improvement: optional concrete benefit, normally severity `suggestion`.
 
-Recommend the smallest architecture-compatible change that fixes the cause. Name the relevant handler/helper or verified API of the installed library, expected behavior, and regression checks. If an API is unverified, describe the algorithm instead of inventing a call. Explain interface changes and effects on existing scripts; respect the project's compatibility policy rather than imposing compatibility layers. Explicitly describe any trade-off between that policy and CLIG.
+Use this skill-specific scale, not a scale attributed to CLIG:
 
-**Completion criterion:** every finding has verified evidence, applicability, calibrated severity, no duplicate, and an actionable recommendation.
+| Severity | Meaning |
+| --- | --- |
+| critical | Confirmed path to substantial data loss/corruption, dangerous unintended action, or serious secret exposure. State conditions and scope. A flag named `password` alone is insufficient evidence. |
+| major | Substantial failure of normal workflows, scripts/CI, or result correctness. Examples: success on failure, contaminated machine-readable stdout, mandatory prompts without non-interactive operation. |
+| minor | Confirmed local usability/discoverability defect with a reasonable workaround and no primary-workflow failure. |
+| suggestion | Useful optional improvement without a proven substantial defect. |
 
-## 5. Write the report
+Recommend the smallest architecture-compatible correction to the cause.
+Name a relevant handler/helper or verified installed-library API, expected behavior, and regression checks.
+For unverified APIs, describe the algorithm instead of invented calls.
+Explain interface/script effects and project compatibility policy trade-offs with CLIG, without imposed compatibility layers.
 
-Use the [report template](assets/report-template.md). Write the report in English unless the user explicitly requests another report language; preserve the required field names. Group findings by CLIG section or CLI aspect, ordered by severity within each group. Remove empty sections and placeholders.
+Completion: each unique finding includes verified evidence, applicability, calibrated severity, and an actionable correction.
 
-Document scope, the CLIG source, the CLI map, executed checks, and limitations. Include every template field for each finding, with evidence and confirmation conditions. When there are no findings, explicitly state that no confirmed findings were identified within the checked scope; this does not prove complete compliance.
+## 5. Report
 
-End with `Summary` and `Recommended order of fixes`. Count unique findings across all four severities, including zeroes, and distinguish optional improvements. Assess alignment qualitatively within the checked scope, without inventing a compliance percentage. Explain the fix order using data risk, usability, compatibility, scripting impact, and dependencies between fixes.
+Use the [report template](assets/report-template.md), with every finding field, evidence, and confirmation conditions.
+Write in English unless the user requests another report language.
+Preserve field names.
 
-Verify file/line references, totals, and finding IDs in the fix order. Compare the working tree with its initial state: the new report should be the only persistent audit change. If execution unexpectedly produced other changes, disclose them rather than hiding or automatically reverting them. In the final response, provide the report path and a short summary, not a patch.
+Group by CLIG section or CLI aspect, then severity within groups.
+Remove empty sections and placeholders.
+Include scope, source, CLI map, executed checks, and limitations.
+Without findings, explicitly state no confirmed findings within examined scope, not full compliance.
+
+End with `Summary` and `Recommended order of fixes`.
+Count unique findings in all four severities, with zeroes where applicable.
+Separate optional improvements.
+Assess alignment qualitatively within verified coverage, without invented compliance percentages.
+Explain order by data risk, usability, compatibility, script effects, and fix dependencies.
+
+Validate file/line references, totals, and finding IDs in fix order.
+Compare working-tree state with the initial record.
+The report must be the only intended persistent audit change.
+Disclose unexpected artifacts without concealment or automatic reversal.
+Return the report path and short summary, not a patch.

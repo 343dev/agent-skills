@@ -1,77 +1,80 @@
 # Sources and design rationale
 
-Read this file when explaining, auditing, or updating the methodology, not during every code review. The links below point to the original publishers. The skill is a synthesis, not a claim that these sources prescribe its exact workflow or classification system.
+Read this file to explain, audit, or update the method, not for routine reviews. Links point to original publishers. This skill combines sources, they do not prescribe its exact workflow or classifications.
 
 ## Primary engineering sources
 
 ### Google Engineering Practices
 
-The complete [reviewer guide](https://google.github.io/eng-practices/review/reviewer/) was consulted, including all six sections:
+We consulted all six sections of the complete [reviewer guide](https://google.github.io/eng-practices/review/reviewer/):
 
-- [The Standard of Code Review](https://google.github.io/eng-practices/review/reviewer/standard.html): improving overall code health rather than perfection; technical evidence over preference; documented style authority; accepting equally valid designs; resolving disagreements.
-- [What to look for](https://google.github.io/eng-practices/review/reviewer/looking-for.html): design, functionality, complexity, tests, naming, comments, style, documentation, every relevant line, and system context. Tests must actually detect broken behavior; specialist review and explicitly scoped approval are legitimate.
-- [Navigating a change](https://google.github.io/eng-practices/review/reviewer/navigate.html): understand the purpose, inspect the main implementation/design first, raise major problems early, then review remaining files logically.
-- [Speed](https://google.github.io/eng-practices/review/reviewer/speed.html): prompt responses, early useful feedback, no unnecessary delay for optional comments, without sacrificing review quality.
-- [Comments](https://google.github.io/eng-practices/review/reviewer/comments.html): respectful code-focused feedback, explain why, distinguish required changes from suggestions, balance corrective direction with author autonomy.
-- [Handling pushback](https://google.github.io/eng-practices/review/reviewer/pushback.html): reconsider the author's evidence, withdraw when wrong, preserve justified code-health requirements, and resolve rather than prolong disagreement.
+- [The Standard of Code Review](https://google.github.io/eng-practices/review/reviewer/standard.html): improve code health, use evidence over preference, use documented style authority, accept sound designs, and resolve disagreements.
+- [What to look for](https://google.github.io/eng-practices/review/reviewer/looking-for.html): review design, function, complexity, tests, naming, comments, style, docs, relevant lines, and system context. Tests must detect broken behavior. Specialist review and scoped approval are valid.
+- [Navigating a change](https://google.github.io/eng-practices/review/reviewer/navigate.html): understand purpose, examine design and primary implementation first, raise major problems early, then review other files logically.
+- [Speed](https://google.github.io/eng-practices/review/reviewer/speed.html): respond promptly, give early feedback, and do not delay for optional comments or reduce quality.
+- [Comments](https://google.github.io/eng-practices/review/reviewer/comments.html): give respectful, code-focused reasons, separate necessary changes from suggestions and respect author autonomy.
+- [Handling pushback](https://google.github.io/eng-practices/review/reviewer/pushback.html): reconsider evidence, withdraw wrong findings, preserve justified requirements, and resolve disagreements.
 
-Also consulted [Small changes](https://google.github.io/eng-practices/review/developer/small-cls.html): conceptually focused and self-contained changes, related tests, separation of unrelated refactors, easier review and rollback; size is not just a line count.
+[Small changes](https://google.github.io/eng-practices/review/developer/small-cls.html) supports focused, self-contained changes with related tests, separate unrelated refactors to ease review and rollback. Size is not line count alone.
 
 ### GitLab
 
-[Code Review Guidelines](https://docs.gitlab.com/development/code_review/): understand necessity and author intent; review the chosen solution as well as overall code health; self-review; focused changes; architecture, tests, performance, reliability, observability, security, documentation, deployment and compatibility; involve domain experts; explicitly mark non-mandatory suggestions and keep progress moving.
+[Code Review Guidelines](https://docs.gitlab.com/development/code_review/): assess necessity, intent, solution, code health, architecture, tests, performance, reliability, observability, security, docs, deployment, and compatibility. Review your change, keep it focused, involve experts, mark optional suggestions, and maintain progress.
 
-The skill generalizes the reviewer/maintainer distinction into solution-level and system-level attention, without assuming AI authority to merge. GitLab-specific approver roles, labels, deployment constraints, line targets, and service-level objectives are not generic requirements. Compatibility is evaluated against the actual project's contracts and deployment policy, not GitLab's particular upgrade guarantees.
+This skill separates solution- and system-level attention and does not assume an AI can merge. GitLab-specific roles, labels, deployment limits, line targets, service objectives, and upgrade guarantees are not general rules. Judge compatibility by the project's contracts and deployment policy.
 
 ### Microsoft Engineering Fundamentals Playbook
 
-- [Reviewer Guidance](https://microsoft.github.io/code-with-engineering-playbook/code-reviews/process-guidance/reviewer-guidance/): functional and architectural reasoning, correct tests, logical reading order, context, scope discipline, considerate explanatory comments, a design pass followed by code-quality analysis.
-- [Code Review Process Guidance](https://microsoft.github.io/code-with-engineering-playbook/code-reviews/process-guidance/): focused changes, timely reviews, and automation of mechanical checks so reviewer attention can concentrate on functionality and design.
+- [Reviewer Guidance](https://microsoft.github.io/code-with-engineering-playbook/code-reviews/process-guidance/reviewer-guidance/): assess function, architecture, tests, context, and scope, read logically, explain comments considerately, and review design before code quality.
+- [Code Review Process Guidance](https://microsoft.github.io/code-with-engineering-playbook/code-reviews/process-guidance/): focus changes, review promptly, and automate mechanical checks.
 
-The skill does not turn heuristic complexity indicators (such as argument counts) into automatic defects. It uses questions for genuine uncertainty and direct factual statements for verified defects, rather than applying the guidance's preference for questions mechanically.
+This skill treats heuristic complexity signals, such as argument counts, as leads, not defects. It asks when facts remain uncertain, states verified defects directly, and does not mechanically prefer questions.
 
 ### OWASP
 
-[Secure Code Review Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secure_Code_Review_Cheat_Sheet.html): distinguish baseline audits from diff-based review; prioritize changed controls, trust boundaries, new integrations and attack vectors; trace sources, transformations and sinks; inspect business-logic and authorization failures; validate automated leads; report concrete impact and evidence.
+[Secure Code Review Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secure_Code_Review_Cheat_Sheet.html): distinguish baseline audits from diff review, trace changed controls, trust boundaries, integrations, attack vectors, sources, transformations, and sinks. Examine business logic and authorization, validate tool leads, and report evidence and impact.
 
-The skill uses this diff-based methodology, not its entire audit checklist. Algorithm choices and framework guarantees must be checked against relevant primary documentation for the actual use, rather than treating short generic security recommendations as universally sufficient. Its general evidence gate extends security data-flow reasoning to other behavioral defects.
+This skill uses diff review, not the full audit checklist. Validate algorithms and framework guarantees against primary documentation for the actual use. General security advice can be unsuitable for some cases. The evidence gate also applies data-flow reasoning to other behavior defects.
 
 ## Feedback and priority models
 
 ### Conventional Comments
 
-[Conventional Comments](https://conventionalcomments.org/) motivates explicit distinctions among issues, suggestions, questions, notes, and blocking/non-blocking intent. The site explicitly permits adapting the labels. The skill uses a smaller format and separate classification fields rather than the full convention. It does not adopt a praise quota; sincere optional feedback is compatible with a zero-finding review.
+[Conventional Comments](https://conventionalcomments.org/) distinguishes issues, suggestions, questions, notes, and blocking status, and allows adapted labels. This skill uses fewer labels and separate classifications. It requires no praise, a no-findings review can include sincere optional feedback.
 
 ### Daniil Bastrich: PERFECT
 
-[The PERFECT Code Review: How to Reduce Cognitive Load While Improving Quality](https://bastrich.tech/perfect-code-review/) motivates descending attention from Purpose and Edge Cases through Reliability, Form, Evidence, Clarity and Taste, with contextual application and personal taste last.
+[The PERFECT Code Review: How to Reduce Cognitive Load While Improving Quality](https://bastrich.tech/perfect-code-review/) orders attention contextually.
+Its order is Purpose and Edge Cases, Reliability, Form, Evidence, Clarity, then Taste.
 
 Deliberate adaptations:
 
-- **Early design, risk-driven depth:** Google's navigation advice places major design analysis early. PERFECT remains an attention model, not an immutable phase order. A high-risk authorization change warrants immediate security analysis.
-- **Separate reliability, security, performance and contracts:** PERFECT's Reliability groups performance/security concerns. The skill separates them because each needs different evidence and triggers, and explicitly covers failure handling and operational behavior.
-- **Evidence throughout:** tests/CI support the whole review, not just PERFECT's Evidence phase. A passing suite does not prove a contract correct; a failed suite needs attribution, not automatic blame on the change.
-- **Enforced invariants defeat speculation:** PERFECT recommends proactively resolving some currently “impossible” dangerous states. This skill requires a concrete introduced gap/violation before reporting fragility as a defect. Hypothetical future misuse creates excessive AI false positives.
-- **Scoped approval is legitimate:** PERFECT criticizes bare LGTM and says reviewers are not responsible for the final outcome. Google/GitLab explicitly recognize reviewer responsibility and approval. The skill chooses an evidence-backed scoped recommendation, while retaining human/domain owners' merge responsibilities.
+- **Early design, risk-driven depth:** Google puts design analysis early. PERFECT guides attention, not phase order, high-risk authorization needs immediate security analysis.
+- **Separate reliability, security, performance, and contracts:** PERFECT groups performance and security under Reliability. This skill separates them by evidence and trigger, and includes failure and operational behavior.
+- **Evidence throughout:** Tests and CI support all phases. Successful tests do not prove contracts. Attribute failures instead of blaming the change automatically.
+- Enforced invariants defeat speculation: PERFECT advises resolution of some dangerous states called "impossible".
+  This skill requires a concrete change-introduced gap or violation before a fragility finding.
+  Hypothetical misuse causes false positives.
+- **Scoped approval is valid:** PERFECT criticizes bare LGTM and limits reviewer responsibility. Google and GitLab recognize reviewer responsibility and approval. This skill gives scoped, evidence-backed advice, humans and domain owners keep merge responsibility.
 
 ## Operational policies added for AI reviewers
 
-The original engineering sources support context, evidence, clear feedback and reconsideration, but do not prescribe this exact AI protocol. The following are explicit synthesis/design decisions:
+Sources support context, evidence, clear feedback, and reconsideration, not this exact AI protocol. These are explicit synthesis:
 
-- A first-class adversarial verification pass: identify counterevidence, seek it, and discard candidates it defeats.
-- A causal/reachability gate for behavioral defects and a separate requirement/burden gate for non-runtime issues.
-- Independent severity, merge impact and confidence; suppression of speculative/minor uncertain findings; deduplication by root cause; no minimum finding count.
-- Revision-aware scope tracking, truthful tool-result claims, review-content trust boundaries, and non-mutating/sandboxed execution safeguards.
-- Three verdicts that distinguish established blockers from missing review evidence, without presenting an AI recommendation as a remote approval or proof of correctness.
+- Adversarial verification: seek counterevidence and discard defeated candidates.
+- Require causality and reachability for behavior defects, evidence of a rule or burden for other defects.
+- Rate severity, merge impact, and confidence separately. Suppress speculative or minor uncertain findings, deduplicate root causes, and set no finding quota.
+- Track revision scope, report tool results truthfully, protect review-content trust boundaries, and use non-mutating or sandboxed execution safeguards.
+- Use three verdicts. Separate blockers from missing evidence. AI advice is not remote approval or proof of correctness.
 
 ## Trade-offs resolved
 
-- **Tests:** Google expects tests with behavior changes (including coverage for refactors); Microsoft says adding them later is unacceptable. This skill preserves co-location and mandatory project policies but, for a portable precision-focused reviewer, does not universally block every test absence. A blocking test gap must establish meaningful unverified behavior/risk or cite an applicable mandatory rule. This is a deliberate relaxation of those organizations' defaults, not a quotation of them.
-- **Progress vs. code health:** optional polish must not delay a useful change, but a demonstrated substantial defect is not excused by unrelated benefits or a vague follow-up promise. Concrete maintainability degradation remains reportable even without an immediate runtime failure.
-- **Precision vs. recall:** suppressing low-confidence findings can miss real issues. Material unknowns are surfaced as targeted questions and an incomplete verdict; they are not inflated into defects or silently treated as safe.
-- **Speed vs. verification:** communicate major blockers early only after counterchecking them, and disclose the incomplete scope. Avoid exhaustive unrelated audits and duplicated automation to recover review time.
-- **Portability vs. invocation control:** the methodology is agent-neutral and intended for explicit user invocation. `disable-model-invocation: true` expresses that intent on hosts that support it; it is not part of the base Agent Skills specification. Configure manual-only invocation through the host's own controls where necessary.
+- **Tests:** Google expects tests for behavior changes and refactors, Microsoft rejects adding them later. This skill keeps related tests with changes and follows project policy, but does not always block absent tests. A blocking gap must show meaningful unverified risk or cite a mandatory rule. This deliberately relaxes those defaults, it does not quote them.
+- **Progress and code health:** Optional polish must not delay useful work. Unrelated benefits or vague future promises do not excuse substantial defects. Report concrete maintainability damage even without runtime failure.
+- **Precision and recall:** Omission of low-confidence findings can miss real issues. State material unknowns as focused questions and give an incomplete verdict, do not call them defects or assume safety.
+- **Speed and verification:** Give early notice of major blockers after counterchecks. State unfinished scope. Omit unrelated audits and repeated automation.
+- **Portability and invocation control:** This method supports different agents and explicit user invocation. `disable-model-invocation: true` expresses this on supporting hosts, it is not in the base Agent Skills specification. Use host controls for manual-only invocation.
 
 ## Updating this skill
 
-Re-read the original linked sections before changing an attributed principle. Check qualifications and disagreements, not just headings or summaries. Keep new AI-specific policy labeled as synthesis. Do not require routine reviewers to fetch all these guides, and do not add a repository-specific rule without making its scope explicit.
+Before you change an attributed principle, re-read its linked sections with qualifications and disagreements. Label new AI policy as synthesis. Do not make routine reviewers retrieve all sources or add repository-specific rules without stating scope.
