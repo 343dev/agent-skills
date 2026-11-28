@@ -5,20 +5,22 @@
       "source": "anthropics/skills",
       "sourceType": "github",
       "skillPath": "skills/skill-creator/SKILL.md",
-      "computedHash": "2d7f889e6ae93c6c27d699856942c336b5b8644537496987d5571043d059b1dc"
+      "computedHash": "2d7f889e6ae93c6c27d699856942c336b5b8644537496987d5571043d059b1dc",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba"
     },
     "ste80-humanizer": {
       "source": "Dodaios/ste80-humanizer",
-      "commit": "ace4484da2d81dda97861e004c37c0a2e93896d1",
+      "commit": "dc94757522792c4af70371a81a01465a6079ec28",
       "sourceType": "github",
       "skillPath": "SKILL.md",
-      "computedHash": "e9219c847a9389bf0af9bc44313f8982a6787f41246512a9453af28d0505b1da"
+      "computedHash": "0006bdd357980414a51a2299f12b6dd01ec57bccdad45116e9caf434763f8108"
     },
     "writing-for-agents": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/productivity/writing-for-agents/SKILL.md",
-      "computedHash": "e79a2476b2417b228922453478d9505a6b9af19f3a412e560728ce62ed3555ca"
+      "computedHash": "e79a2476b2417b228922453478d9505a6b9af19f3a412e560728ce62ed3555ca",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
     }
   }
 }
