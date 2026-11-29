@@ -1,5 +1,6 @@
 ---
 name: crypto-aml
+disable-model-invocation: true
 description: >-
   Investigate public cryptocurrency addresses, transactions, and the source of funds. Use this skill to assess sanctions, fraud, or exposure to stolen funds. Identify exchange boundaries and trace supported THORChain routes. Supports Bitcoin, EVM networks, TRON, and XRP Ledger. Produce a local HTML report with evidence, a transaction graph, and coverage limits.
 compatibility: Python 3.10 or later and dependencies from requirements.txt. Use network tools for live investigations. No paid API is mandatory.
