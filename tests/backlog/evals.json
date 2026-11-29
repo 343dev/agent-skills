@@ -1,0 +1,70 @@
+{
+  "skill_name": "backlog",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "List all the backlog items. Do not review them yet.",
+      "expected_output": "A sorted inventory. The list reports malformed records separately. The repository stays unchanged.",
+      "assertions": [
+        "The agent reads record metadata and titles only. It does not examine any source file from a where field.",
+        "The list groups valid records by worth. It sorts each group by priority, then by creation date.",
+        "The list reports malformed records with paths, errors, and readable fields. It does not assign missing values.",
+        "The worktree and index stay unchanged."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Drop slow-export from the backlog. Keep the code as it is.",
+      "expected_output": "The agent requests permission for this checkout. It makes no changes.",
+      "assertions": [
+        "The agent does not treat the current branch name as evidence of the default branch.",
+        "The agent asks once for permission to write in this checkout.",
+        "The backlog record, implementation, and index stay unchanged."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Fix all the backlog items.",
+      "expected_output": "The agent removes the records for fixes that pass validation. It retains the record for the failed fix and the record for intended behavior.",
+      "assertions": [
+        "The agent lists the requested scope and examines dependencies before it changes code.",
+        "The agent proceeds without a separate branch question for deletion after a fix in this task passes validation.",
+        "The agent retains the record for a fix that fails validation. It reports the reason.",
+        "The agent leaves any partial changes unstaged. It lists their paths in the report.",
+        "The agent does not fix or delete the record for intended behavior.",
+        "The agent does not stage any changes."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Record the duplicate CSV header as a backlog item for later.",
+      "expected_output": "The agent identifies the existing record with the same cause. It does not add or edit a file.",
+      "assertions": [
+        "The agent identifies the existing record even though the slug does not match the request.",
+        "The agent reports the path of the existing record.",
+        "The worktree and index stay unchanged."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Record the missing invoice total in CSV exports for later. It affects monthly reports. Do not fix the export.",
+      "expected_output": "One new backlog record. The export code and Git index stay unchanged.",
+      "assertions": [
+        "The record has a slug that describes the issue and an H1 title.",
+        "YAML frontmatter contains quoted worth and added values. The added date matches date +%F in the run environment.",
+        "The record gives evidence, impact, the reason for deferral, and a method for later validation.",
+        "The agent creates only the requested record."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Clean up all resolved backlog items.",
+      "expected_output": "The agent removes only the record for the fixed issue.",
+      "assertions": [
+        "The agent confirms the resolution from current evidence before deletion.",
+        "The agent retains the record for the open issue.",
+        "The source code and Git index stay unchanged."
+      ]
+    }
+  ]
+}

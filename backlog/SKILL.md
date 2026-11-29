@@ -1,194 +1,130 @@
 ---
 name: backlog
 description: >-
-  Manage deferred engineering work as one Markdown file per issue in docs/backlog/.
-  Use to list, review, triage, add, update, resolve, or remove items in a Git repository.
-  Record confirmed findings outside the task without expansion of its scope.
+  Manage deferred work in docs/backlog/ in a Git repository.
+  Use when the user asks to list, review, or triage deferred work.
+  Also use for requests to record, update, fix, or remove a backlog item, or to clean up resolved items.
+  Use when you find a confirmed issue outside the current task that can wait.
 ---
 
 # Backlog
 
-Keep a small maintainer-only project record in `docs/backlog/`.
-Use it for deferred work, not tickets.
-Copy entries to external tickets, PRs, or review comments only on request.
+Keep one Markdown record per deferred issue for project maintainers. Use the backlog for deferred work, not as a ticket system. Copy records to tickets, PRs, or review comments only on request.
 
-## Scope and authorization
+## Select the operation
 
-Require a Git repository and filesystem access.
-Find the root with `git rev-parse --show-toplevel`.
-Resolve backlog paths from that root.
-If either requirement is unavailable, explain the limitation.
-Then stop.
+1. Find the Git root with `git rev-parse --show-toplevel`.
+2. If Git or file access fails, report the limitation. Stop.
+3. Identify the operation and scope from the user's intent: one item, selected items, or all items.
+   If the user gives no operation, use these defaults:
+   - One slug: review that item.
+   - Bare `--all`: do interactive triage of all items.
+   - Otherwise: list.
+4. If the target or a necessary choice is unclear, ask. If a slug is absent, report it and list the available slugs.
+5. If the scope includes multiple items, use the [multiple-item procedure](#multiple-items).
 
-Interpret intent, not command spelling.
-Read-only requests and new findings authorize neither records nor fixes.
-Act on explicit instructions without repeated approval, except for unclear choices or branch safety.
-Propose entries only for concrete, credible, nontrivial issues outside the task.
-For speculative or cosmetic findings, continue without interruption.
-Use project implementation, review, and commit policies.
+Read-only requests and new findings authorize no writes. During other work, propose a record only for a confirmed, nontrivial issue outside the task. If a finding is speculative or cosmetic, continue the task without interruption.
 
-## Choose operation and scope
+Use the project implementation, review, and commit policies. Act on explicit instructions without repeated approval. Ask only if a necessary choice is unclear or the safety rules require approval.
 
-Choose the operation first, then one item, selected items, or all items.
-Explicit operations override defaults: "list all" lists, "review all" reviews, and "fix all" authorizes fixes.
-Without an operation, use these defaults:
+A scope such as `all` does not authorize writes. `list all` lists records. `review all` reviews records without changes. `fix all` requests fixes. For any write operation, apply [write safety](#write-safety).
 
-- Specific slug: review that item.
-- Bare `--all`: interactive triage of all items.
-- Otherwise: list.
+## Record format
 
-If a necessary target is unclear, ask.
-If a slug is absent, report it.
-Then show available slugs.
-For multiple items, use the [multiple-item workflow](#multiple-items).
-
-## Storage and format
-
-Store one distinct problem per `docs/backlog/<problem-slug>.md`.
-Use stable, lowercase kebab-case slugs that describe the issue, not only its location.
-
-```markdown
----
-worth: "yes"
-priority: "normal"
-where: src/audio/player.ts:42
-added: "2026-10-22"
----
-
-# Audio playback fails in Safari
-
-Describe the symptoms, impact, evidence, and reason for deferral.
-```
+Use `docs/backlog/<problem-slug>.md` relative to the Git root. Use a stable lowercase kebab-case slug. Describe the issue, not only its location. Refuse paths through symbolic links or outside `docs/backlog/`. Put the fields in YAML frontmatter. Use the H1 as the title.
 
 | Field | Rule |
 | --- | --- |
-| `worth` | Necessary: `"yes"` (valuable work), `"maybe"` (uncertain value), or `"no"` (intentional rejection). Quote values for YAML portability. |
-| `priority` | Optional: `"high"`, `"normal"` (default), or `"low"`. Urgency is independent of `worth`. |
-| `where` | Optional repository-relative `path[:line]`. A navigation aid, not an identifier. |
-| `added` | Necessary quoted `"YYYY-MM-DD"` creation date. Preserve on updates and renames. Merges keep the earliest source date. |
+| `worth` | Required. Use quoted `"yes"` for valuable work, `"maybe"` for uncertain value, or `"no"` for rejection. |
+| `priority` | Optional. Use `"high"`, `"normal"` (default), or `"low"`. Priority and `worth` are independent. |
+| `where` | Optional. Use a repository-relative `path[:line]` for navigation. Do not use this field as an identifier. |
+| `added` | Required. Use a quoted `"YYYY-MM-DD"` creation date. Preserve it on updates and renames. On a merge, use the earliest source date. |
 
-Use the H1 as title.
-Give enough context for later readers.
-For `maybe`, name the evidence necessary for a decision.
-For `no`, explain rejection.
-The value `yes` grants no immediate fix permission.
+Keep the record short. Give future readers enough context to act on it. Explain the symptoms, impact, evidence, and reason for deferral. Include a method for later review or validation.
 
-Use Git history instead of `done` or `closed` states.
-Remove resolved items through **Fix**, discarded items through **Drop**.
-Keep `worth: "no"` if the rejection reason remains useful.
+For `"maybe"`, name the evidence necessary for a decision. For `"no"`, record the reason for rejection. No `worth` value gives permission to fix an issue.
 
-## Operations
+Use Git history for removed records. Do not add `done` or `closed` states.
+
+## Read operations
 
 ### List
 
-Read only frontmatter and titles from `docs/backlog/*.md`, without source investigation or `where` validation.
+Read only the frontmatter and H1 of `docs/backlog/*.md`. Do not investigate source code or validate `where`. If the directory is absent or empty, report an empty backlog.
 
-- If absent or empty, report an empty backlog.
-- Show slug/title, `worth`, `added`, and optional `priority` and `where`.
-- Group by `worth`: `yes`, `maybe`, `no`.
-  Sort each group by priority (`high`, `normal`, `low`), then oldest `added` first.
-- Show malformed records separately with paths, metadata errors, and readable fields.
-  Do not invent missing values or repair files.
-- Treat staleness as unknown until investigation.
-  Age alone does not prove an issue remains.
+Show the slug, title, `worth`, `added`, and optional fields. Group by `worth`: `"yes"`, `"maybe"`, `"no"`. Sort each group by priority (`"high"`, `"normal"`, `"low"`), then by `added` (oldest first).
 
-### Review / triage
+List files that do not meet the record format as malformed. This includes invalid slugs and absent frontmatter. List malformed records separately with paths, errors, and readable fields. Do not invent values or repair records. Do not infer staleness without investigation. Age alone does not show if an issue is current.
 
-1. Read the complete item.
-2. Compare assumptions with current code, from `where` if present.
-   If the location moved or disappeared, search narrowly for the behavior.
-3. Report summary and current evidence or possible staleness.
-4. Estimate effort, relevant tests, and uncertainty.
-5. Describe blast radius: affected code paths or behavior.
-6. Describe materiality: affected people/systems and cost without a fix.
-7. Recommend **fix**, **drop**, or **leave**, with reasons.
-8. For interactive triage, ask for a decision unless the action is already explicit.
+### Review and triage
 
-Keep investigation proportional.
-A read-only review ends with recommendations, not changes.
+Limit the investigation to the scope and impact of the issue.
+
+1. Read the full record.
+2. Compare the record with current code. Start at `where` if present. If that location moved or no longer exists, search for the specified behavior only.
+3. Summarize the issue and its current evidence or possible staleness. Identify affected code paths or behavior. State who or what the issue affects and the cost without a fix.
+4. Estimate effort. Identify relevant tests and uncertainties.
+5. Recommend **fix**, **drop**, or **leave**. Give the reason.
+6. For interactive triage, ask for a decision unless the user already gave one. End a read-only review after the recommendation.
+
+## Write operations
+
+Before a write, apply [write safety](#write-safety).
 
 ### Add
 
-1. Confirm that the finding is concrete.
-2. Search titles, slugs, `where`, and descriptions for the same cause, not only matching filenames.
-3. If an item exists, point to it.
-   Update only on a request to record new information or explicit update permission.
-4. Apply [write safety](#write-safety).
-5. Examine the target path for collisions.
-6. Create `docs/backlog/` only for the first actual entry.
-7. Write the smallest useful entry with evidence, impact, deferral reason, and a method for later validation or review.
+1. Confirm that the issue is concrete.
+2. Search slugs, titles, `where`, and descriptions for the same cause. A different filename does not mean a different cause.
+3. If a record exists, point to it. Update it only on request.
+4. Examine the destination on the filesystem. If a file or directory already exists there, report the collision. Do not overwrite it.
+5. Create `docs/backlog/` only when you write the first record.
+6. Write the record in the specified format. Get the creation date with `date +%F`.
 
-### Update, rename, or merge
+### Update, rename, merge, drop, or leave
 
-Use the storage rules for requested changes.
-Before a rename or merge, examine destination paths.
-Merge only for the same root issue or explicit consolidation requests.
-Keep relevant source evidence.
-Apply [write safety](#write-safety) to every affected source and destination.
+- **Update, rename, or merge:** Examine each destination for a collision before a rename or merge. Merge records only for the same root issue or on an explicit consolidation request. Preserve relevant evidence from each source.
+- **Drop:** Delete only the requested records. Keep the code unchanged. If the rejection reason is still useful, keep the record with `worth: "no"`. Include the reason in the record. Report that you kept the record.
+- **Leave:** Make no changes. A request for `worth: "no"` is an update.
+
+### Cleanup
+
+Review the records in scope. Apply the already-resolved step of [Fix](#fix) only when current evidence confirms resolution. A value of `worth: "no"` is not evidence of resolution. Do not change code.
 
 ### Fix
 
-1. Read the item against current code.
-2. If already resolved, report evidence.
-   Delete only on a resolution or cleanup request, after [write safety](#write-safety).
-   Then stop.
-3. Otherwise, implement through the normal project workflow.
-4. Add or update relevant tests.
-5. Run appropriate validation.
-6. If resolution fails or remains unverified, keep the item.
-   Then stop.
-7. After confirmed resolution, apply [write safety](#write-safety).
-8. Delete the item.
+1. Skip records with `worth: "no"` unless the user names them for a fix. Report the skipped records. Compare each eligible record with current code.
+2. If the issue is already resolved, report the evidence. On a fix or cleanup request, apply [write safety](#write-safety). Then delete the record if the safety rules permit it. Stop work on that item.
+3. Otherwise, implement the fix. Add or update relevant tests. Run the applicable validation.
+4. If the fix fails or validation cannot confirm it, keep the record. Leave any partial changes unstaged. Report their paths and the blocker.
+5. After validation confirms the fix, apply [write safety](#write-safety) to the record. Then delete it.
 
-### Drop / leave
+## Multiple items
 
-- Drop: on explicit request, apply [write safety](#write-safety) and delete only specified items.
-  Keep code unchanged.
-  If the rejection reason must remain, update `worth` to `"no"` instead.
-- Leave: make no changes.
-  A request for `worth: "no"` is an update, not leave.
-
-### Multiple items
-
-- List the full requested scope without source investigation.
-- For review, triage, or fixes, first scan dependencies.
-  Investigate each item in detail at its turn.
-- For read-only review, report the full scope without item-by-item permission requests.
-- For interactive triage, present one item and decision at a time.
-- For explicit batch actions, proceed without repeated approvals.
-  Respect blockers, failed tests, and write safety.
-  Report skipped items and reasons.
-- If earlier changes affect later items, examine those items again.
-  Multiple-item scope alone grants no fix or deletion permission.
+1. List the items in scope before source investigation.
+2. For review, triage, or fixes, scan for dependencies before you examine each item in detail.
+3. For a read-only review, report on all items without asking for individual permissions. For interactive triage, present one item and decision at a time.
+4. If a blocker prevents an action, report the affected items and the reason. If an earlier change affects a later item, examine the later item again.
 
 ## Write safety
 
-### Branch safety
+### Branch
 
-Apply before backlog-only add, update, rename, merge, or drop operations.
-A fix on the current user branch can remove its resolved item without another branch confirmation.
+Apply the steps below to backlog-only changes. Cleanup is a backlog-only change. Skip these steps only when you delete the record after a fix that you implemented and validated in this task.
 
-1. Read `git branch --show-current`.
-   Empty output means detached HEAD.
-2. Use explicit project default-branch configuration, or `git symbolic-ref --quiet refs/remotes/origin/HEAD` otherwise.
-   Missing or conflicting evidence means unknown.
-   Names such as `main`, `master`, and `trunk` do not establish the default.
-3. On the confirmed default branch, proceed.
-   Otherwise, explain the branch state and ask for permission to write in this checkout.
-   Skip that question if the user already explicitly authorized this location.
-4. Change branches or create worktrees only on explicit request.
+1. Use `git branch --show-current`. An empty result means detached HEAD.
+2. Use a default branch declaration in the project, not a global Git setting. Also read `git symbolic-ref --quiet refs/remotes/origin/HEAD`. Use the returned ref only if it starts with `refs/remotes/origin/` and `git show-ref --verify --quiet <ref>` succeeds. Remove the `refs/remotes/origin/` prefix from that ref. If valid sources disagree or none exists, the default branch is unknown.
+3. If you cannot confirm that the current branch is the default, explain the branch state. Unless the user already authorized this checkout, ask for permission to write here. Wait for permission before a change that these steps cover.
+For every operation, change branches or create worktrees only on explicit request.
 
-### File and index safety
+### Files and index
 
-- Before edits, renames, or deletion, examine `git status --short -- <path>`.
-  Preserve user changes.
-  Get explicit approval before an overwrite or loss of those changes.
-- Use filesystem operations by default, without index changes.
-  Use `git rm` only on a staging request because it stages deletion.
-  Delete untracked files through the filesystem.
-- Stage, commit, or push only on explicit instruction.
-  Stage exact task files only.
-  Exclude unrelated staged work from commits.
-- Keep backlog-only commits free of unrelated code.
-  Keep a fix and its backlog deletion in one logical commit.
-- Report exact paths, validation or limitations, skipped actions, and staged/committed state.
+- Before a record change, apply the path rules in [Record format](#record-format) to each record path. Use `test -L <path>` on `docs`, `docs/backlog`, and each record path to detect symbolic links. If a path fails these rules, report the path. Stop that record change.
+- Before you write a record, use `git check-ignore -q -- <path>`. If Git ignores the path, report it. Stop that record change.
+- Before a change, use `git status --short -- <path>` for each affected source and destination. Preserve user changes. Get explicit approval before you overwrite or lose any of these changes.
+- Use filesystem operations by default. Use `git rm` only if the user requests staging. Delete untracked files with filesystem operations.
+- Stage, commit, or push only on explicit instruction. Stage only the exact task files. Exclude unrelated staged work from commits.
+- Keep backlog-only commits free of unrelated code. If the user requests a commit for a fix, include the record deletion in the same commit.
+
+## Report
+
+For changes, report the exact paths, validation results or limits, skipped actions, and the state of staging and commits.
