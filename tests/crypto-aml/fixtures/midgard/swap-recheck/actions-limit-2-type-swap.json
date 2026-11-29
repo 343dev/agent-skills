@@ -1,0 +1,127 @@
+{
+	"actions": [
+		{
+			"date": "1793278975143830719",
+			"height": "28447698",
+			"in": [
+				{
+					"address": "0x571c40fc50dc2c20bd9564cbea68887d216bb82c",
+					"coins": [
+						{
+							"amount": "30000000",
+							"asset": "ETH.ETH"
+						}
+					],
+					"txID": "7A8E70E8BD30F8661A40602F9CDDBCEDAAAE27942DE45C0FA11208A9B36A86FB"
+				}
+			],
+			"metadata": {
+				"swap": {
+					"affiliateAddress": "-_/l1",
+					"affiliateFee": "0",
+					"inPriceUSD": "2341.864728262778",
+					"isStreamingSwap": true,
+					"liquidityFee": "230566089",
+					"memo": "=:b:bc1qtgk8xzjcf3n950ccmlelu9zhhpdgnc0ya0vny2/0x571C40fC50dc2C20bD9564cBEA68887D216bb82c:837467/1/0:-_/l1:0/135|d5",
+					"networkFees": [
+						{
+							"amount": "1062",
+							"asset": "BTC.BTC"
+						}
+					],
+					"outPriceUSD": "80599.61151290672",
+					"swapSlip": "20",
+					"swapTarget": "837467",
+					"txType": "swap"
+				}
+			},
+			"out": [
+				{
+					"address": "thor1dl7un46w7l7f3ewrnrm6nq58nerjtp0dradjtd",
+					"affiliate": true,
+					"coins": [
+						{
+							"amount": "1542608068",
+							"asset": "THOR.RUNE"
+						}
+					],
+					"height": "28447698",
+					"txID": ""
+				}
+			],
+			"pools": [
+				"ETH.ETH",
+				"BTC.BTC"
+			],
+			"status": "pending",
+			"type": "swap"
+		},
+		{
+			"date": "1793278963167566260",
+			"height": "28447696",
+			"in": [
+				{
+					"address": "0x42a6debd577de98f50a3c6a47ec1fc12cc98a9a3",
+					"coins": [
+						{
+							"amount": "10300000000",
+							"asset": "ETH.USDT-0XDAC17F958D2EE523A2206206994597C13D831EC7"
+						}
+					],
+					"txID": "BFDF8872F472D4472EA1641FDC9BC83925B054A1DA095AABF9410543E62AFC36"
+				}
+			],
+			"metadata": {
+				"swap": {
+					"affiliateAddress": "w1",
+					"affiliateFee": "50",
+					"inPriceUSD": "1.0000475629846304",
+					"isStreamingSwap": true,
+					"liquidityFee": "33940049",
+					"memo": "=:THOR.RUJI:thor1kfy8l4rfcgamqp6m5hh04lyzf3kq8940a73898:66534656378/0/1:w1:50",
+					"networkFees": [],
+					"outPriceUSD": "0.1505499609475279",
+					"swapSlip": "20",
+					"swapTarget": "66534656378",
+					"txType": "swap"
+				}
+			},
+			"out": [
+				{
+					"address": "thor1kfy8l4rfcgamqp6m5hh04lyzf3kq8940a73898",
+					"coins": [
+						{
+							"amount": "68592429256",
+							"asset": "THOR.RUJI"
+						}
+					],
+					"height": "28447696",
+					"txID": ""
+				},
+				{
+					"address": "thor1dl7un46w7l7f3ewrnrm6nq58nerjtp0dradjtd",
+					"affiliate": true,
+					"coins": [
+						{
+							"amount": "84450237",
+							"asset": "THOR.RUNE"
+						}
+					],
+					"height": "28447696",
+					"txID": ""
+				}
+			],
+			"pools": [
+				"ETH.USDT-0XDAC17F958D2EE523A2206206994597C13D831EC7",
+				"THOR.RUJI"
+			],
+			"status": "success",
+			"type": "swap"
+		}
+	],
+	"count": "-1",
+	"meta": {
+		"nextPageToken": "284476969000000020",
+		"prevPageToken": "284476989000000009"
+	}
+}

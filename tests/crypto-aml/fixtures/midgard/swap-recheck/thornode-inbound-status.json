@@ -1,0 +1,107 @@
+{
+  "tx": {
+    "id": "7A8E70E8BD30F8661A40602F9CDDBCEDAAAE27942DE45C0FA11208A9B36A86FB",
+    "chain": "ETH",
+    "from_address": "0x571c40fc50dc2c20bd9564cbea68887d216bb82c",
+    "to_address": "0x718f6C9df785BC4e323086De024CA822efbE8aB9",
+    "coins": [
+      {
+        "asset": "ETH.ETH",
+        "amount": "30000000"
+      }
+    ],
+    "gas": [
+      {
+        "asset": "ETH.ETH",
+        "amount": "445"
+      }
+    ],
+    "memo": "=:b:bc1qtgk8xzjcf3n950ccmlelu9zhhpdgnc0ya0vny2/0x571C40fC50dc2C20bD9564cBEA68887D216bb82c:837467/1/0:-_/l1:0/135|d5"
+  },
+  "planned_out_txs": [
+    {
+      "chain": "BTC",
+      "to_address": "bc1qtgk8xzjcf3n950ccmlelu9zhhpdgnc0ya0vny2",
+      "coin": {
+        "asset": "BTC.BTC",
+        "amount": "854896"
+      },
+      "refund": false
+    },
+    {
+      "chain": "THOR",
+      "to_address": "thor1dl7un46w7l7f3ewrnrm6nq58nerjtp0dradjtd",
+      "coin": {
+        "asset": "THOR.RUNE",
+        "amount": "1542608068"
+      },
+      "refund": false
+    }
+  ],
+  "out_txs": [
+    {
+      "id": "0000000000000000000000000000000000000000000000000000000000000000",
+      "chain": "THOR",
+      "from_address": "thor1g98cy3n9mmjrpn0sxmn63lztelera37n8n67c0",
+      "to_address": "thor1dl7un46w7l7f3ewrnrm6nq58nerjtp0dradjtd",
+      "coins": [
+        {
+          "asset": "THOR.RUNE",
+          "amount": "1542608068"
+        }
+      ],
+      "gas": [
+        {
+          "asset": "THOR.RUNE",
+          "amount": "2000000"
+        }
+      ],
+      "memo": "OUT:7A8E70E8BD30F8661A40602F9CDDBCEDAAAE27942DE45C0FA11208A9B36A86FB|d5"
+    },
+    {
+      "id": "17D7796ED24A7AFF657EA1F1BB6C7FE10D5F65DE29702B9E80D97DB01675B152",
+      "chain": "BTC",
+      "from_address": "bc1qghejl6tasu04dxg5v9zz44gx4fuy3l7jvdpmrv",
+      "to_address": "bc1qtgk8xzjcf3n950ccmlelu9zhhpdgnc0ya0vny2",
+      "coins": [
+        {
+          "asset": "BTC.BTC",
+          "amount": "854896"
+        }
+      ],
+      "gas": [
+        {
+          "asset": "BTC.BTC",
+          "amount": "2097"
+        }
+      ],
+      "memo": "OUT:7A8E70E8BD30F8661A40602F9CDDBCEDAAAE27942DE45C0FA11208A9B36A86FB|d5"
+    }
+  ],
+  "stages": {
+    "inbound_observed": {
+      "pre_confirmation_count": 109,
+      "final_count": 109,
+      "completed": true
+    },
+    "inbound_confirmation_counted": {
+      "remaining_confirmation_seconds": 0,
+      "completed": true
+    },
+    "inbound_finalised": {
+      "completed": true
+    },
+    "swap_status": {
+      "pending": false
+    },
+    "swap_finalised": {
+      "completed": true
+    },
+    "outbound_delay": {
+      "completed": true
+    },
+    "outbound_signed": {
+      "completed": true
+    }
+  }
+}

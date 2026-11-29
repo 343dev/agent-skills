@@ -1,0 +1,67 @@
+{
+	"actions": [
+		{
+			"date": "1793279409404164271",
+			"height": "28447768",
+			"in": [
+				{
+					"address": "thor1g3mlm0r5xtv8e4z2yu66gpuefpslfyn799e8ya",
+					"coins": [
+						{
+							"amount": "25573472837",
+							"asset": "THOR.RUNE"
+						}
+					],
+					"txID": "AA1743F267C85DF4CB644405B1DA91D0354BE8C2F22D98443A7ACAAF3A6664BE"
+				}
+			],
+			"metadata": {
+				"swap": {
+					"affiliateAddress": "",
+					"affiliateFee": "0",
+					"inPriceUSD": "0.614778550107191",
+					"isStreamingSwap": false,
+					"liquidityFee": "25579046",
+					"memo": "=:XRP~XRP:thor1g3mlm0r5xtv8e4z2yu66gpuefpslfyn799e8ya:12032409600/1/1",
+					"networkFees": [],
+					"outPriceUSD": "1.2730771930709581",
+					"swapSlip": "10",
+					"swapTarget": "12032409600",
+					"txType": "swap"
+				}
+			},
+			"out": [
+				{
+					"address": "thor1g3mlm0r5xtv8e4z2yu66gpuefpslfyn799e8ya",
+					"coins": [
+						{
+							"amount": "12035142800",
+							"asset": "XRP~XRP"
+						}
+					],
+					"height": "28447768",
+					"txID": ""
+				},
+				{
+					"address": "thor1g3mlm0r5xtv8e4z2yu66gpuefpslfyn799e8ya",
+					"coins": [
+						{
+							"amount": "12035142800",
+							"asset": "XRP~XRP"
+						}
+					],
+					"txID": "AA1743F267C85DF4CB644405B1DA91D0354BE8C2F22D98443A7ACAAF3A6664BE"
+				}
+			],
+			"pools": [
+				"XRP.XRP"
+			],
+			"status": "success",
+			"type": "swap"
+		}
+	],
+	"meta": {
+		"nextPageToken": "284477689000000005",
+		"prevPageToken": "284477689000000005"
+	}
+}

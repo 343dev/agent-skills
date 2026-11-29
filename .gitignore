@@ -1,0 +1,5 @@
+/.scratch/
+/crypto-aml/cases/
+/crypto-aml/examples/
+__pycache__/
+*.py[cod]

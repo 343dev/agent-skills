@@ -1,0 +1,65 @@
+{
+  "schema_version": "1",
+  "case_id": "SYNTHETIC-ONLY",
+  "reported_at": "2026-01-03T12:00:00Z",
+  "scope": "SYNTHETIC fixture, receipt only, Ethereum mainnet, 2026-01-01 through 2026-01-03",
+  "summary": "Synthetic evidence packet; no claims about real addresses.",
+  "address_assessment": {
+    "assessed": false,
+    "risk": "UNKNOWN",
+    "confidence": "NOT_ASSESSABLE",
+    "rationale": "Address-wide history is outside scope.",
+    "evidence_ids": [],
+    "gates": {
+      "adequate_scope": null,
+      "current_sanctions": null,
+      "relevant_flows_reviewed": null,
+      "sof_sufficient": null,
+      "no_unresolved_material_flags": null
+    }
+  },
+  "transaction_assessment": {
+    "assessed": true,
+    "risk": "UNKNOWN",
+    "confidence": "NOT_ASSESSABLE",
+    "rationale": "API unavailable; receipt and attribution cannot be verified.",
+    "evidence_ids": [],
+    "gates": {
+      "adequate_scope": null,
+      "current_sanctions": null,
+      "relevant_flows_reviewed": null,
+      "sof_sufficient": null,
+      "no_unresolved_material_flags": null
+    }
+  },
+  "sanctions": {
+    "status": "UNKNOWN",
+    "regimes_checked": [],
+    "list_as_of": null,
+    "evidence_ids": []
+  },
+  "source_of_funds": {
+    "status": "not_assessed",
+    "evidence_ids": []
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "url": "fixture://unavailable-api",
+      "retrieved_at": "2026-01-03T12:00:00Z",
+      "status": "unavailable",
+      "error": "HTTP 503"
+    }
+  ],
+  "evidence": [],
+  "findings": [],
+  "flows": [],
+  "exposures": [],
+  "limitations": [
+    "History and sanctions data unavailable; no conclusions about absence of risk."
+  ],
+  "recommendations": [
+    "Obtain a permitted alternative data source or retry after recovery."
+  ],
+  "stop_reason": "Fixture evidence exhausted."
+}

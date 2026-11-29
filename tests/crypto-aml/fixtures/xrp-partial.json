@@ -1,0 +1,20 @@
+{
+  "validated": true,
+  "tx_json": {
+    "TransactionType": "Payment",
+    "Amount": {
+      "currency": "USD",
+      "issuer": "fixture-issuer",
+      "value": "1000000"
+    },
+    "Flags": 131072
+  },
+  "meta": {
+    "TransactionResult": "tesSUCCESS",
+    "delivered_amount": {
+      "currency": "USD",
+      "issuer": "fixture-issuer",
+      "value": "0.01"
+    }
+  }
+}

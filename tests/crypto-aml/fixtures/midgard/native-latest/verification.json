@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-10-31T11:47:25.503357+00:00",
+  "scope": "Native execution and exact BTC outpoint continuation. Not an economic source certification.",
+  "ethereum_receipt_execution": "LIVE_VERIFIED",
+  "ethereum_provider_agreement": "UNVERIFIED",
+  "ethereum_finalized_state": "UNVERIFIED",
+  "bitcoin_outbound_inclusion": "LIVE_VERIFIED",
+  "bitcoin_exact_outpoint_spend": "LIVE_VERIFIED",
+  "bitcoin_spending_transaction_inclusion": "LIVE_VERIFIED",
+  "bitcoin_output_allocation": "UNVERIFIED",
+  "live_pending_completed_thorchain_transition": "UNVERIFIED",
+  "overall_aml_risk": "UNKNOWN",
+  "outbound_block": 973693,
+  "spending_block": 973696,
+  "spending_txid": "c585fee31c903038530c947240ccf5cab75a9a7f98d005f614f9af37bb36f408",
+  "report": "crypto-aml-workspace/live-finalization-latest/report.html",
+  "automated_tests": {"passed": 226, "failed": 0},
+  "chromium": {"language": "ru", "desktop": true, "mobile": true, "themes": true, "offline": true, "pdf_generated": true, "nodes": 11, "edges": 18, "page_errors": [], "external_requests": []},
+  "limitations": ["PDF generation passed. Detailed PDF pagination was not audited.", "Source observations remain dated snapshots.", "Sanctions, ownership, and economic source were not assessed."]
+}

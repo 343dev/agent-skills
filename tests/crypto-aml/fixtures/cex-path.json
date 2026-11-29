@@ -1,0 +1,21 @@
+[
+  {
+    "txid": "fixture-a",
+    "from": "A",
+    "to": "E",
+    "chain": "ethereum",
+    "asset": "fixture-token",
+    "time": "2026-01-01T00:00:00Z",
+    "confirmed": true
+  },
+  {
+    "txid": "fixture-b",
+    "from": "E",
+    "to": "C",
+    "chain": "ethereum",
+    "asset": "fixture-token",
+    "time": "2026-01-01T00:01:00Z",
+    "confirmed": true,
+    "source_boundary": "cex"
+  }
+]

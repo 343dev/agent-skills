@@ -1,0 +1,30 @@
+{
+  "bitcoin": {
+    "confirmed": false,
+    "confirmed_address_tx_count": 0,
+    "mempool_address_tx_count": 1,
+    "outspend_vout_0_spent": false,
+    "recipient_address": "bc1qtgk8xzjcf3n950ccmlelu9zhhpdgnc0ya0vny2",
+    "recipient_output_value_sats": 854896,
+    "recipient_output_vout": 0,
+    "scope_note": "No amount or timestamp inference was used to determine spend status. The exact /outspend/0 response says spent=false.",
+    "txid": "17d7796ed24a7aff657ea1f1bb6c7fe10d5f65de29702b9e80d97db01675b152"
+  },
+  "errors": [],
+  "ethereum": {
+    "block_hash": "0x0979ff115247887217a52afa3302ee5fc86c18d6208fbe9b11d7498def069e33",
+    "block_number_decimal": 26298567,
+    "block_number_hex": "0x19148c7",
+    "block_timestamp_unix_seconds": 1793278943,
+    "block_timestamp_utc": "2026-10-29T13:02:23+00:00",
+    "receipt_status_hex": "0x1",
+    "receipt_status_interpretation": "Success (status 0x1)",
+    "tx_hash": "0x7a8e70e8bd30f8661a40602f9cddbcedaaae27942de45c0fa11208a9b36a86fb"
+  },
+  "limitations": [
+    "Bitcoin outbound transaction was unconfirmed at collection time.",
+    "The recipient /txs endpoint returned the transaction with confirmed=false; it is mempool history, not confirmed transaction history.",
+    "Ethereum evidence came from one public RPC endpoint; no independent-provider cross-check was performed.",
+    "Public endpoint responses represent observations at collection time and can change."
+  ]
+}

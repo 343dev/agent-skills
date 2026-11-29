@@ -1,0 +1,120 @@
+{
+  "bitcoin_outspend_target_vouts": [
+    0
+  ],
+  "claims_scope": "Raw public endpoint responses only. No amount or timestamp inference for Bitcoin spend status.",
+  "collection_completed_utc": "2026-10-29T13:18:49.140086+00:00",
+  "collection_started_utc": "2026-10-29T13:18:44.561011+00:00",
+  "manifest_sha256_note": "This manifest records SHA-256 for each saved response artifact. The manifest does not contain its own hash.",
+  "max_requests": 14,
+  "request_count": 7,
+  "requests": [
+    {
+      "artifact": "crypto-aml/tests/live-v15/native-continuation/ethereum-transaction.json",
+      "bytes": 1539,
+      "content_type": "application/json",
+      "http_status": 200,
+      "method": "POST",
+      "request_body": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionByHash",
+        "params": [
+          "0x7A8E70E8BD30F8661A40602F9CDDBCEDAAAE27942DE45C0FA11208A9B36A86FB"
+        ]
+      },
+      "request_started_utc": "2026-10-29T13:18:44.561143+00:00",
+      "response_received_utc": "2026-10-29T13:18:44.796081+00:00",
+      "rpc_method": "eth_getTransactionByHash",
+      "sha256": "b04069eaf55c397c12eb0dced0ef90b907c2b3e1ced7c780b65a9d32249280ea",
+      "url": "https://ethereum-rpc.publicnode.com"
+    },
+    {
+      "artifact": "crypto-aml/tests/live-v15/native-continuation/ethereum-receipt.json",
+      "bytes": 2310,
+      "content_type": "application/json",
+      "http_status": 200,
+      "method": "POST",
+      "request_body": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getTransactionReceipt",
+        "params": [
+          "0x7A8E70E8BD30F8661A40602F9CDDBCEDAAAE27942DE45C0FA11208A9B36A86FB"
+        ]
+      },
+      "request_started_utc": "2026-10-29T13:18:44.800112+00:00",
+      "response_received_utc": "2026-10-29T13:18:44.988842+00:00",
+      "rpc_method": "eth_getTransactionReceipt",
+      "sha256": "403f0204ac765f331b415d77fc95326f0630d5c72bb68f7185201a6a816e8acf",
+      "url": "https://ethereum-rpc.publicnode.com"
+    },
+    {
+      "artifact": "crypto-aml/tests/live-v15/native-continuation/ethereum-block.json",
+      "bytes": 29228,
+      "content_type": "application/json",
+      "http_status": 200,
+      "method": "POST",
+      "request_body": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "0x19148c7",
+          false
+        ]
+      },
+      "request_started_utc": "2026-10-29T13:18:44.990484+00:00",
+      "response_received_utc": "2026-10-29T13:18:45.208517+00:00",
+      "rpc_method": "eth_getBlockByNumber",
+      "sha256": "013d65797ae3ff62fd223dc884aa8885b405d6f0831565cfdd17c91a9a326538",
+      "url": "https://ethereum-rpc.publicnode.com"
+    },
+    {
+      "artifact": "crypto-aml/tests/live-v15/native-continuation/bitcoin-outbound-transaction.json",
+      "bytes": 7823,
+      "content_type": "application/json",
+      "http_status": 200,
+      "method": "GET",
+      "request_started_utc": "2026-10-29T13:18:45.214051+00:00",
+      "response_received_utc": "2026-10-29T13:18:46.983248+00:00",
+      "sha256": "b84c5f6ef3050c54641f8edce0fcf3b9fda6fac6183e0c273f6fd9804b973211",
+      "url": "https://blockstream.info/api/tx/17D7796ED24A7AFF657EA1F1BB6C7FE10D5F65DE29702B9E80D97DB01675B152"
+    },
+    {
+      "artifact": "crypto-aml/tests/live-v15/native-continuation/bitcoin-recipient-confirmed-history.json",
+      "bytes": 8201,
+      "content_type": "application/json",
+      "http_status": 200,
+      "method": "GET",
+      "request_started_utc": "2026-10-29T13:18:46.985119+00:00",
+      "response_received_utc": "2026-10-29T13:18:47.729090+00:00",
+      "sha256": "cd0a6f2791c83bb9e58179e6844ce12e37e581e7d0622dc15bf3e8f101cdb104",
+      "url": "https://blockstream.info/api/address/bc1qtgk8xzjcf3n950ccmlelu9zhhpdgnc0ya0vny2/txs"
+    },
+    {
+      "artifact": "crypto-aml/tests/live-v15/native-continuation/bitcoin-recipient-address-stats.json",
+      "bytes": 357,
+      "content_type": "application/json",
+      "http_status": 200,
+      "method": "GET",
+      "request_started_utc": "2026-10-29T13:18:47.732696+00:00",
+      "response_received_utc": "2026-10-29T13:18:48.460965+00:00",
+      "sha256": "17ddd68918db6fc61c43ee18d1271026a8a5e66d3ebab60598f6afabcd865ebc",
+      "url": "https://blockstream.info/api/address/bc1qtgk8xzjcf3n950ccmlelu9zhhpdgnc0ya0vny2"
+    },
+    {
+      "artifact": "crypto-aml/tests/live-v15/native-continuation/bitcoin-outspend-vout-0.json",
+      "bytes": 21,
+      "content_type": "application/json",
+      "http_status": 200,
+      "method": "GET",
+      "request_started_utc": "2026-10-29T13:18:48.462668+00:00",
+      "response_received_utc": "2026-10-29T13:18:49.133114+00:00",
+      "sha256": "a3ae74d65cb32952c7ccaf4f362f7615caa19babe726948df85d4fcff601941d",
+      "url": "https://blockstream.info/api/tx/17D7796ED24A7AFF657EA1F1BB6C7FE10D5F65DE29702B9E80D97DB01675B152/outspend/0"
+    }
+  ],
+  "schema": "native-continuation-live-evidence-v1",
+  "transport": "Python urllib.request; HTTPS with default certificate verification; timeout=20 seconds per request"
+}

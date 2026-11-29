@@ -1,0 +1,53 @@
+{
+  "schema_version": "1",
+  "case_id": "REPLACE",
+  "reported_at": null,
+  "scope": "REPLACE: chain, asset, object, interval, purpose, jurisdiction",
+  "summary": "REPLACE: conclusions and limitations",
+  "address_assessment": {
+    "assessed": false,
+    "risk": "UNKNOWN",
+    "confidence": "NOT_ASSESSABLE",
+    "rationale": "The subject has not yet been assessed.",
+    "evidence_ids": [],
+    "gates": {
+      "adequate_scope": null,
+      "current_sanctions": null,
+      "relevant_flows_reviewed": null,
+      "sof_sufficient": null,
+      "no_unresolved_material_flags": null
+    }
+  },
+  "transaction_assessment": {
+    "assessed": false,
+    "risk": "UNKNOWN",
+    "confidence": "NOT_ASSESSABLE",
+    "rationale": "The subject has not yet been assessed.",
+    "evidence_ids": [],
+    "gates": {
+      "adequate_scope": null,
+      "current_sanctions": null,
+      "relevant_flows_reviewed": null,
+      "sof_sufficient": null,
+      "no_unresolved_material_flags": null
+    }
+  },
+  "sanctions": {
+    "status": "UNKNOWN",
+    "regimes_checked": [],
+    "list_as_of": null,
+    "evidence_ids": []
+  },
+  "source_of_funds": {
+    "status": "not_assessed",
+    "evidence_ids": []
+  },
+  "sources": [],
+  "evidence": [],
+  "findings": [],
+  "flows": [],
+  "exposures": [],
+  "limitations": [],
+  "recommendations": [],
+  "stop_reason": "REPLACE"
+}

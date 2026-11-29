@@ -1,0 +1,875 @@
+{
+  "schema_version": "1",
+  "case_id": "collection",
+  "reported_at": "2026-10-31T16:15:39.951726+00:00",
+  "scope": "Limited history from saved source responses. Only observed executed transfers; economic provenance and owners are not established.",
+  "summary": "Insufficient data for a reliable assessment. Observed transfers are shown below; absence of adverse labels does not confirm low risk.",
+  "address_assessment": {
+    "assessed": false,
+    "risk": "UNKNOWN",
+    "confidence": "NOT_ASSESSABLE",
+    "rationale": "The subject is outside the review scope.",
+    "evidence_ids": [],
+    "gates": {
+      "adequate_scope": null,
+      "current_sanctions": null,
+      "relevant_flows_reviewed": null,
+      "sof_sufficient": null,
+      "no_unresolved_material_flags": null
+    }
+  },
+  "transaction_assessment": {
+    "assessed": true,
+    "risk": "UNKNOWN",
+    "confidence": "NOT_ASSESSABLE",
+    "rationale": "Insufficient subject coverage or review of relevant flows.",
+    "evidence_ids": [],
+    "gates": {
+      "adequate_scope": null,
+      "current_sanctions": null,
+      "relevant_flows_reviewed": null,
+      "sof_sufficient": null,
+      "no_unresolved_material_flags": null
+    }
+  },
+  "sanctions": {
+    "status": "UNKNOWN",
+    "regimes_checked": [
+      "OFAC SDN exact identifiers"
+    ],
+    "list_as_of": "2026-10-28T00:00:00+00:00",
+    "evidence_ids": [
+      "OFAC-SCREEN"
+    ],
+    "checked_at": "2026-10-31T16:16:01.462123+00:00",
+    "checked_objects": [
+      "rQLBDhSN15dzz691VBekvtiRh8zPnh8mkj",
+      "rsUhJLXbnrPFao1Akpo58Vy1tXeA6gkdUA"
+    ],
+    "matches": [],
+    "freshness": "retrieved_live"
+  },
+  "source_of_funds": {
+    "status": "unsubstantiated",
+    "evidence_ids": [
+      "FUND-CHAIN-N1"
+    ],
+    "explanation": "The bounded chain review did not establish economic origin.",
+    "limitations": [
+      "Observed chain ancestry is not verified economic provenance.",
+      "Prior account inflows are candidates only; account history does not establish fungible continuity.",
+      "Service, CEX, contract, bridge, and shared-protocol boundaries require separate records."
+    ],
+    "selected_transfer_ids": [
+      "xrpl-mainnet:B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD:delivered"
+    ],
+    "required_documents": [
+      "Customer acquisition or earning records matched to this receipt.",
+      "Exchange withdrawal or custody records that identify the specific transaction."
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://xrplcluster.com/",
+      "retrieved_at": "2026-10-31T16:15:39.945196+00:00",
+      "status": "ok",
+      "sha256": "511e46d4fb7fe5351407c0675b66863750cf4ee0b3e6b595bd72cb9b64e46627",
+      "bytes": 2047,
+      "artifact": "raw-001.json",
+      "origin": "LIVE",
+      "id": "S1",
+      "coverage": "Saved API response; completeness of history and attribution are not assumed.",
+      "history": {
+        "reached_end": null,
+        "next_cursor": null,
+        "reason": "XRPL API v2. Tags are routing identifiers, not separate accounts. Only validated successful Payment metadata delivered_amount is a receipt; never Amount/DeliverMax fallback. History limited to server ledger range.",
+        "scope": "observation_only"
+      },
+      "scope": "Saved API response; completeness of history and attribution are not assumed."
+    },
+    {
+      "origin": "LIVE",
+      "id": "THOR-S1",
+      "url": "https://gateway.liquify.com/chain/thorchain_midgard/v2/health",
+      "status": "unavailable",
+      "retrieved_at": "2026-10-31T16:15:39Z",
+      "error": "HTTPError: HTTP Error 503: Service Unavailable",
+      "http_status": 503,
+      "retry_after": null,
+      "scope": "Public API request only."
+    },
+    {
+      "origin": "LIVE",
+      "id": "THOR-S2",
+      "url": "https://gateway.liquify.com/chain/thorchain_api/thorchain/lastblock",
+      "status": "ok",
+      "retrieved_at": "2026-10-31T16:15:40Z",
+      "artifact": "thor-raw-002.json",
+      "sha256": "0d09e85cfb3004782d3a5570de168ea7b95d4e0c5d4dd5064db281e2e2750a0d",
+      "bytes": 1589,
+      "scope": "Public API request only."
+    },
+    {
+      "origin": "LIVE",
+      "id": "THOR-S5",
+      "url": "https://gateway.liquify.com/chain/thorchain_midgard/v2/actions?txid=B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD&limit=50&offset=0",
+      "status": "unavailable",
+      "retrieved_at": "2026-10-31T16:15:40Z",
+      "error": "HTTPError: HTTP Error 503: Service Unavailable",
+      "http_status": 503,
+      "retry_after": null,
+      "scope": "Public API request only."
+    },
+    {
+      "origin": "LIVE",
+      "id": "THOR-S8",
+      "url": "https://gateway.liquify.com/chain/thorchain_midgard/v2/actions?address=rQLBDhSN15dzz691VBekvtiRh8zPnh8mkj&limit=50&offset=0",
+      "status": "unavailable",
+      "retrieved_at": "2026-10-31T16:15:44Z",
+      "error": "HTTPError: HTTP Error 503: Service Unavailable",
+      "http_status": 503,
+      "retry_after": null,
+      "scope": "Public API request only."
+    },
+    {
+      "origin": "LIVE",
+      "id": "THOR-S11",
+      "url": "https://gateway.liquify.com/chain/thorchain_midgard/v2/actions?address=rsUhJLXbnrPFao1Akpo58Vy1tXeA6gkdUA&limit=50&offset=0",
+      "status": "unavailable",
+      "retrieved_at": "2026-10-31T16:15:48Z",
+      "error": "HTTPError: HTTP Error 503: Service Unavailable",
+      "http_status": 503,
+      "retry_after": null,
+      "scope": "Public API request only."
+    },
+    {
+      "origin": "LIVE",
+      "id": "THOR-S12",
+      "url": "https://gateway.liquify.com/chain/thorchain_midgard/v2/actions?txid=b02510fe4effa36629c6119855d6b6428562c76f6969dac623254c35422158fd&limit=50&offset=0",
+      "status": "unavailable",
+      "retrieved_at": "2026-10-31T16:15:52Z",
+      "error": "HTTPError: HTTP Error 503: Service Unavailable",
+      "http_status": 503,
+      "retry_after": null,
+      "scope": "Public API request only."
+    },
+    {
+      "origin": "LIVE",
+      "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML",
+      "retrieved_at": "2026-10-31T16:16:01.462123+00:00",
+      "status": "ok",
+      "attempts": 1,
+      "request": {
+        "method": "GET",
+        "endpoint": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML",
+        "body_sha256": null
+      },
+      "final_url": "https://wc2h-sls-prod-public-published.s3.us-gov-west-1.amazonaws.com/Published/d1a49dd0-69e4-491f-b779-7601744c2459/2026-10-27/5fbdd3eb-577a-4a44-ad04-9c51885340c9/SDN.XML",
+      "sha256": "0213f3a07b569dabf643e7ea8fd23d81327f83a2ace023a41ef311796accf1a8",
+      "bytes": 29271441,
+      "http_status": 200,
+      "last_modified": "Wed, 28 Oct 2026 14:03:06 GMT",
+      "id": "OFAC",
+      "coverage": "Exact digital-currency identifiers in SDN only; not all regimes, legal ownership rules or economic origin.",
+      "artifact": "raw.xml",
+      "scope": "Exact digital-currency identifiers in SDN only; not all regimes, legal ownership rules or economic origin."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "source_id": "S1",
+      "kind": "onchain",
+      "observed_at": "2026-10-31T16:15:39.945196+00:00",
+      "observation": "Source response received and verified against SHA-256.",
+      "locator": "file:///workspace/agent-skills-d8f9ae79d6f6/crypto-aml/tests/artifacts-v20/xrp-receipt-full/collection/raw-001.json",
+      "artifact_sha256": "511e46d4fb7fe5351407c0675b66863750cf4ee0b3e6b595bd72cb9b64e46627",
+      "origin": "LIVE",
+      "scope": "Saved API response; completeness of history and attribution are not assumed.",
+      "semantic": {
+        "subjects": [
+          {
+            "object": "B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD",
+            "network": "xrpl-mainnet"
+          }
+        ],
+        "verification": "observed_chain_response",
+        "limitations": [
+          "Bounded source response. No economic provenance or ownership proof."
+        ]
+      }
+    },
+    {
+      "id": "N1",
+      "source_id": "S1",
+      "kind": "onchain",
+      "observed_at": "2026-10-31T16:15:39.945196+00:00",
+      "locator": "file:///workspace/agent-skills-d8f9ae79d6f6/crypto-aml/tests/artifacts-v20/xrp-receipt-full/collection/raw-001.json#delivered",
+      "artifact_sha256": "511e46d4fb7fe5351407c0675b66863750cf4ee0b3e6b595bd72cb9b64e46627",
+      "observation": "B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD, delivered: rQLBDhSN15dzz691VBekvtiRh8zPnh8mkj → rsUhJLXbnrPFao1Akpo58Vy1tXeA6gkdUA; 94399113 raw units of native:XRP.",
+      "supporting_source_ids": [],
+      "origin": "LIVE",
+      "scope": "Saved API response; completeness of history and attribution are not assumed.",
+      "semantic": {
+        "subjects": [
+          {
+            "object": "B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD",
+            "network": "xrpl-mainnet"
+          }
+        ],
+        "verification": "observed_chain_response",
+        "limitations": [
+          "Bounded source response. No economic provenance or ownership proof."
+        ]
+      }
+    },
+    {
+      "id": "THOR-E2",
+      "source_id": "THOR-S2",
+      "kind": "onchain",
+      "semantic": {
+        "subjects": [
+          {
+            "object": "B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD",
+            "network": "xrpl-mainnet"
+          }
+        ],
+        "verification": "protocol_response",
+        "limitations": [
+          "Bounded protocol lookup context, not native settlement or economic-source proof."
+        ]
+      },
+      "observation": "THORChain thornode-lastblock response retained as raw evidence.",
+      "locator": "file:///workspace/agent-skills-d8f9ae79d6f6/crypto-aml/tests/artifacts-v20/xrp-receipt-full/thorchain/thor-raw-002.json",
+      "artifact_sha256": "0d09e85cfb3004782d3a5570de168ea7b95d4e0c5d4dd5064db281e2e2750a0d",
+      "observed_at": "2026-10-31T16:15:40Z",
+      "origin": "LIVE",
+      "scope": "Public API request only."
+    },
+    {
+      "id": "FUND-CHAIN-N1",
+      "source_id": "S1",
+      "kind": "fund_provenance",
+      "origin": "LIVE",
+      "scope": "Receipt-specific chain research reference; economic source remains unknown.",
+      "observed_at": "2026-10-31T16:15:39.945196+00:00",
+      "locator": "file:///workspace/agent-skills-d8f9ae79d6f6/crypto-aml/tests/artifacts-v20/xrp-receipt-full/collection/raw-001.json#delivered",
+      "artifact_sha256": "511e46d4fb7fe5351407c0675b66863750cf4ee0b3e6b595bd72cb9b64e46627",
+      "observation": "Derived reference to reviewed chain evidence for this receipt-specific procedure.",
+      "supporting_evidence_ids": [
+        "N1"
+      ],
+      "semantic": {
+        "subjects": [
+          {
+            "object": "B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD",
+            "network": "xrpl-mainnet"
+          }
+        ],
+        "verification": "observed_chain_provenance",
+        "limitations": [
+          "Chain observation only; it does not verify economic provenance, ownership, or fund continuity."
+        ]
+      }
+    },
+    {
+      "id": "OFAC-SCREEN",
+      "source_id": "OFAC",
+      "kind": "screening",
+      "observed_at": "2026-10-31T16:16:01.462123+00:00",
+      "locator": "file:///workspace/agent-skills-d8f9ae79d6f6/crypto-aml/tests/artifacts-v20/xrp-receipt-full/sanctions/raw.xml",
+      "artifact_sha256": "0213f3a07b569dabf643e7ea8fd23d81327f83a2ace023a41ef311796accf1a8",
+      "observation": "SDN snapshot 2026-10-28T00:00:00+00:00; 2 identifiers checked, 0 matches.",
+      "matches": [],
+      "origin": "LIVE",
+      "scope": "Exact digital-currency identifiers in SDN only; not all regimes, legal ownership rules or economic origin.",
+      "semantic": {
+        "subjects": [
+          {
+            "object": "B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD",
+            "network": "xrpl-mainnet"
+          },
+          {
+            "object": "rQLBDhSN15dzz691VBekvtiRh8zPnh8mkj",
+            "network": "xrpl-mainnet"
+          },
+          {
+            "object": "rsUhJLXbnrPFao1Akpo58Vy1tXeA6gkdUA",
+            "network": "xrpl-mainnet"
+          }
+        ],
+        "verification": "dataset_comparison",
+        "limitations": [
+          "Exact digital-currency identifiers in SDN only; not all regimes, legal ownership rules or economic origin."
+        ],
+        "regimes": [
+          "OFAC SDN exact identifiers"
+        ],
+        "mode": "exact_identifier"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "OBSERVED",
+      "epistemic": "fact",
+      "severity": "info",
+      "category": "unknown_sources",
+      "statement": "Available responses contain 1 individual transfers or UTXO edges.",
+      "meaning": "This is the size of the observed dataset, not a percentage of traced funds or a risk assessment.",
+      "evidence_ids": [
+        "N1"
+      ],
+      "object": "B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD",
+      "exposure_type": "observation",
+      "confidence": "HIGH",
+      "source_ids": [
+        "S1"
+      ],
+      "checked_at": "2026-10-31T16:15:39.945196+00:00",
+      "limitations": [
+        "A transaction observation does not establish ownership or economic source."
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "flow:xrpl-mainnet:B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD:delivered",
+      "txid": "B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD",
+      "event_locator": "delivered",
+      "chain": "xrpl-mainnet",
+      "from": "address:xrpl-mainnet:rQLBDhSN15dzz691VBekvtiRh8zPnh8mkj",
+      "to": "address:xrpl-mainnet:rsUhJLXbnrPFao1Akpo58Vy1tXeA6gkdUA",
+      "asset": "native:XRP",
+      "amount_raw": "94399113",
+      "decimals": 6,
+      "time": "2026-10-31T11:24:11+00:00",
+      "source_id": "S1",
+      "evidence_ids": [
+        "N1"
+      ],
+      "confirmed": true,
+      "explorer_url": "https://livenet.xrpl.org/transactions/B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD",
+      "edge_semantics": "delivered_payment",
+      "destination_tag": null,
+      "source_tag": null,
+      "amount_basis": "Amount delivered to the recipient; in a currency exchange, this is not the amount/asset debited from the sender.",
+      "supporting_source_ids": [],
+      "symbol": "XRP",
+      "transaction_id": "xrpl-mainnet:B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD:delivered",
+      "relation": "onchain",
+      "fund_continuity": "unknown"
+    }
+  ],
+  "exposures": [],
+  "limitations": [
+    "XRPL tags route payments within a shared account; they are not customer identities. Delivered amount does not prove the economic source or original asset of a cross-currency Payment.",
+    "Collector coverage metadata: {}",
+    "Sanctions screening, service attribution, and economic provenance documents require separate review.",
+    "XRPL API v2. Tags are routing identifiers, not separate accounts. Only validated successful Payment metadata delivered_amount is a receipt; never Amount/DeliverMax fallback. History limited to server ledger range.",
+    "THORChain discovery is bounded. Missing actions can reflect indexing delay, source failure or exhausted budget; no match is not proof of no swap. Native-chain outbounds and economic source need separate verification.",
+    "THORChain coverage: {\"budget\": 12, \"completed_action_queries\": [], \"failed_queries\": 5, \"limitations\": [\"Request attempts include retries. Collection is a bounded index window, not a complete history.\"], \"mandatory_subject_lookup_completed\": false, \"page_cap_reached\": 0, \"pagination\": {}, \"pagination_issues\": [], \"remaining_queries\": 3, \"requests\": 12, \"status\": \"partial\"}",
+    "Volume ordering uses within-asset ordinal ranks; raw amounts from different assets are not compared.",
+    "Observed transfers do not prove ownership, beneficial control, or economic fund continuity.",
+    "CEX and shared-vault labels stop recursive collection; labels require caller-supplied evidence.",
+    "Counterparty coverage: {\"checked_count\": 1, \"discovered_count\": 1, \"failed_count\": 0, \"limited_count\": 0, \"remaining_questions\": [\"Do observed transfers represent the same economic funds?\", \"Who controls each counterparty address?\", \"Is the collected history complete for the declared range?\"], \"sampling_used\": false}",
+    "Counterparty packets are bounded research leads, not verified source-of-funds paths. Deeper history requires agent review of each saved packet.",
+    "Observed chain ancestry is not verified economic provenance.",
+    "Prior account inflows are candidates only; account history does not establish fungible continuity.",
+    "Service, CEX, contract, bridge, and shared-protocol boundaries require separate records.",
+    "OFAC compares addresses from observed events, not TXIDs. The sanctions conclusion for the entire transaction remains UNKNOWN until other participants/contracts are checked.",
+    "OFAC SDN and GoPlus are different checks, not independent confirmation of each label. GoPlus upstream label origin and update times can be unknown. No hit is not clearance."
+  ],
+  "recommendations": [
+    "Retain proof of purchase or receipt of funds and match it to the specific TXID/output/log.",
+    "Screen against applicable sanctions regimes and verify attribution of material counterparties.",
+    "For an exchange transfer, request the customer account statement, trades, and withdrawal mapping; an omnibus exchange wallet does not establish the customer source."
+  ],
+  "stop_reason": "Automatic analysis of available on-chain observations is complete. Attribution and documents are required to assess economic provenance.",
+  "subject": "B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD",
+  "network": "xrpl-mainnet",
+  "language": "en",
+  "content_language": "en",
+  "demo": false,
+  "investigation": {
+    "origin": "LIVE",
+    "object_type": "transaction",
+    "created_at": "2026-10-31T16:15:39.951707+00:00",
+    "validation_version": "1.8"
+  },
+  "nodes": [
+    {
+      "id": "address:xrpl-mainnet:rQLBDhSN15dzz691VBekvtiRh8zPnh8mkj",
+      "label": "rQLBDhSN15dzz691VBekvtiRh8zPnh8mkj",
+      "kind": "address",
+      "address": "rQLBDhSN15dzz691VBekvtiRh8zPnh8mkj",
+      "chain": "xrpl-mainnet"
+    },
+    {
+      "id": "address:xrpl-mainnet:rsUhJLXbnrPFao1Akpo58Vy1tXeA6gkdUA",
+      "label": "rsUhJLXbnrPFao1Akpo58Vy1tXeA6gkdUA",
+      "kind": "address",
+      "address": "rsUhJLXbnrPFao1Akpo58Vy1tXeA6gkdUA",
+      "chain": "xrpl-mainnet"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "xrpl-mainnet:B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD:delivered",
+      "txid": "B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD",
+      "event_locator": "delivered",
+      "chain": "xrpl-mainnet",
+      "from": "address:xrpl-mainnet:rQLBDhSN15dzz691VBekvtiRh8zPnh8mkj",
+      "to": "address:xrpl-mainnet:rsUhJLXbnrPFao1Akpo58Vy1tXeA6gkdUA",
+      "asset": "native:XRP",
+      "amount_raw": "94399113",
+      "decimals": 6,
+      "time": "2026-10-31T11:24:11+00:00",
+      "source_id": "S1",
+      "evidence_ids": [
+        "N1"
+      ],
+      "confirmed": true,
+      "explorer_url": "https://livenet.xrpl.org/transactions/B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD",
+      "edge_semantics": "delivered_payment",
+      "destination_tag": null,
+      "source_tag": null,
+      "amount_basis": "Amount delivered to the recipient; in a currency exchange, this is not the amount/asset debited from the sender.",
+      "supporting_source_ids": [],
+      "symbol": "XRP"
+    }
+  ],
+  "checks": {
+    "address_sanctions": {
+      "object": "B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD",
+      "network": "xrpl-mainnet",
+      "scope": "address_sanctions",
+      "status": "COMPLETED",
+      "source_ids": [
+        "OFAC"
+      ],
+      "evidence_ids": [
+        "OFAC-SCREEN"
+      ],
+      "performed_at": "2026-10-31T16:16:02.644944+00:00",
+      "coverage": {
+        "identifiers": [
+          "rQLBDhSN15dzz691VBekvtiRh8zPnh8mkj",
+          "rsUhJLXbnrPFao1Akpo58Vy1tXeA6gkdUA"
+        ],
+        "regimes": [
+          "OFAC SDN"
+        ]
+      },
+      "limitations": [
+        "Exact digital-currency identifiers in SDN only; not all regimes, legal ownership rules or economic origin."
+      ],
+      "results": [
+        "UNKNOWN"
+      ]
+    },
+    "address_risk": {
+      "object": "B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD",
+      "network": "xrpl-mainnet",
+      "scope": "address_risk",
+      "status": "NOT_PERFORMED",
+      "source_ids": [],
+      "evidence_ids": [],
+      "performed_at": null,
+      "coverage": {},
+      "limitations": [],
+      "results": []
+    },
+    "transaction": {
+      "object": "B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD",
+      "network": "xrpl-mainnet",
+      "scope": "transaction",
+      "status": "PARTIAL",
+      "source_ids": [
+        "S1"
+      ],
+      "evidence_ids": [
+        "E1",
+        "N1"
+      ],
+      "performed_at": "2026-10-31T16:15:39.953694+00:00",
+      "coverage": {},
+      "limitations": [
+        "Bounded acquisition does not establish complete history or economic source."
+      ],
+      "results": [],
+      "procedure": {
+        "method": "Normalize confirmed transfers from saved responses.",
+        "reviewed_items": [
+          "xrpl-mainnet:B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD:delivered"
+        ]
+      }
+    },
+    "transaction_history": {
+      "object": "B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD",
+      "network": "xrpl-mainnet",
+      "scope": "transaction_history",
+      "status": "NOT_PERFORMED",
+      "source_ids": [],
+      "evidence_ids": [],
+      "performed_at": null,
+      "coverage": {},
+      "limitations": [],
+      "results": []
+    },
+    "source_of_funds": {
+      "object": "B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD",
+      "network": "xrpl-mainnet",
+      "scope": "source_of_funds",
+      "status": "COMPLETED",
+      "source_ids": [
+        "S1"
+      ],
+      "evidence_ids": [
+        "FUND-CHAIN-N1"
+      ],
+      "performed_at": "2026-10-31T16:15:53.881571+00:00",
+      "coverage": {
+        "receipt_event_id": "xrpl-mainnet:B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD:delivered",
+        "ancestry_event_limit": 12,
+        "economic_provenance_verified": false
+      },
+      "limitations": [
+        "Observed chain ancestry is not verified economic provenance.",
+        "Prior account inflows are candidates only; account history does not establish fungible continuity.",
+        "Service, CEX, contract, bridge, and shared-protocol boundaries require separate records."
+      ],
+      "results": [
+        "UNKNOWN"
+      ],
+      "procedure": {
+        "method": "Review exact confirmed receipt and explicit BTC previous_outpoint ancestry within a 12-event bound.",
+        "reviewed_items": [
+          "xrpl-mainnet:B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD:delivered"
+        ]
+      }
+    },
+    "cross_chain": {
+      "object": "B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD",
+      "network": "xrpl-mainnet",
+      "scope": "cross_chain",
+      "status": "PARTIAL",
+      "source_ids": [
+        "THOR-S1",
+        "THOR-S2",
+        "THOR-S5",
+        "THOR-S8",
+        "THOR-S11",
+        "THOR-S12"
+      ],
+      "evidence_ids": [
+        "THOR-E2"
+      ],
+      "performed_at": "2026-10-31T16:16:02.644954+00:00",
+      "coverage": {
+        "requests": 12,
+        "budget": 12,
+        "remaining_queries": 3,
+        "pagination": {},
+        "pagination_issues": [],
+        "completed_action_queries": [],
+        "failed_queries": 5,
+        "page_cap_reached": 0,
+        "mandatory_subject_lookup_completed": false,
+        "status": "partial",
+        "limitations": [
+          "Request attempts include retries. Collection is a bounded index window, not a complete history."
+        ]
+      },
+      "limitations": [
+        "Bounded protocol discovery only. Confirmed mappings do not establish economic source or ownership."
+      ],
+      "results": []
+    }
+  },
+  "collection_coverage": {},
+  "timeline_events": [],
+  "timeline_method": "asset_direction_maxima_and_evidence_links_v1",
+  "protocol_actions": [],
+  "cross_chain_links": [],
+  "protocol_coverage": {
+    "requests": 12,
+    "budget": 12,
+    "remaining_queries": 3,
+    "pagination": {},
+    "pagination_issues": [],
+    "completed_action_queries": [],
+    "failed_queries": 5,
+    "page_cap_reached": 0,
+    "mandatory_subject_lookup_completed": false,
+    "status": "partial",
+    "limitations": [
+      "Request attempts include retries. Collection is a bounded index window, not a complete history."
+    ]
+  },
+  "counterparty_investigation": {
+    "subject": "address:xrpl-mainnet:rsUhJLXbnrPFao1Akpo58Vy1tXeA6gkdUA",
+    "depth": 1,
+    "counterparties": [
+      {
+        "address": "address:xrpl-mainnet:rQLBDhSN15dzz691VBekvtiRh8zPnh8mkj",
+        "volume_by_asset": {
+          "native:XRP": "94.399113"
+        },
+        "volume_rank_by_asset": {
+          "native:XRP": 1
+        },
+        "volume_percentile": 1.0,
+        "frequency": 1,
+        "first_seen": "2026-10-31T11:24:11+00:00",
+        "last_seen": "2026-10-31T11:24:11+00:00",
+        "relevance": "counterparty",
+        "stopped": false,
+        "depth": 1,
+        "provenance": [
+          "N1"
+        ],
+        "attribution_hints": [],
+        "upstream_priority": 3,
+        "stop_reason": "depth_limit",
+        "collection": {
+          "status": "ok",
+          "artifact": "counterparties/1",
+          "source_count": 1,
+          "remaining_depth": 0,
+          "limitations": [
+            "Separate history packet; fund allocation and attribution require review."
+          ],
+          "transaction_count": 16
+        }
+      }
+    ],
+    "collection_calls": 1,
+    "reviewed_count": 1,
+    "failure_count": 0,
+    "discovered_count": 1,
+    "sampling_used": false,
+    "unexamined_count": 1,
+    "collection_status": "bounded",
+    "as_of": "2026-10-31T16:15:53.875764+00:00",
+    "limitations": [
+      "Volume ordering uses within-asset ordinal ranks; raw amounts from different assets are not compared.",
+      "Observed transfers do not prove ownership, beneficial control, or economic fund continuity.",
+      "CEX and shared-vault labels stop recursive collection; labels require caller-supplied evidence."
+    ],
+    "coverage": {
+      "discovered_count": 1,
+      "sampling_used": false,
+      "checked_count": 1,
+      "failed_count": 0,
+      "limited_count": 0,
+      "remaining_questions": [
+        "Do observed transfers represent the same economic funds?",
+        "Who controls each counterparty address?",
+        "Is the collected history complete for the declared range?"
+      ]
+    },
+    "packet_adoption": "rejected",
+    "validation_errors": [
+      "SCOPE_MISSING sources[1].scope: Observation scope is required.",
+      "SCOPE_MISSING sources[2].scope: Observation scope is required.",
+      "SCOPE_MISSING sources[3].scope: Observation scope is required.",
+      "SCOPE_MISSING sources[4].scope: Observation scope is required.",
+      "SCOPE_MISSING sources[5].scope: Observation scope is required.",
+      "SCOPE_MISSING sources[6].scope: Observation scope is required.",
+      "SCOPE_MISSING sources[7].scope: Observation scope is required.",
+      "ORIGIN_MIXED evidence[2].origin: Observation origin conflicts with investigation origin.",
+      "SCOPE_MISSING evidence[2].scope: Observation scope is required.",
+      "LINEAGE_CONFLICT evidence[2]: Evidence origin differs from its acquisition source.",
+      "ORIGIN_MIXED evidence[3].origin: Observation origin conflicts with investigation origin.",
+      "SCOPE_MISSING evidence[3].scope: Observation scope is required.",
+      "LINEAGE_CONFLICT evidence[3]: Evidence origin differs from its acquisition source.",
+      "ORIGIN_MIXED evidence[4].origin: Observation origin conflicts with investigation origin.",
+      "SCOPE_MISSING evidence[4].scope: Observation scope is required.",
+      "LINEAGE_CONFLICT evidence[4]: Evidence origin differs from its acquisition source.",
+      "ORIGIN_MIXED evidence[5].origin: Observation origin conflicts with investigation origin.",
+      "SCOPE_MISSING evidence[5].scope: Observation scope is required.",
+      "LINEAGE_CONFLICT evidence[5]: Evidence origin differs from its acquisition source.",
+      "ORIGIN_MIXED evidence[6].origin: Observation origin conflicts with investigation origin.",
+      "SCOPE_MISSING evidence[6].scope: Observation scope is required.",
+      "LINEAGE_CONFLICT evidence[6]: Evidence origin differs from its acquisition source.",
+      "ORIGIN_MIXED evidence[7].origin: Observation origin conflicts with investigation origin.",
+      "SCOPE_MISSING evidence[7].scope: Observation scope is required.",
+      "LINEAGE_CONFLICT evidence[7]: Evidence origin differs from its acquisition source.",
+      "ORIGIN_MIXED evidence[8].origin: Observation origin conflicts with investigation origin.",
+      "SCOPE_MISSING evidence[8].scope: Observation scope is required.",
+      "LINEAGE_CONFLICT evidence[8]: Evidence origin differs from its acquisition source.",
+      "ORIGIN_MIXED evidence[9].origin: Observation origin conflicts with investigation origin.",
+      "SCOPE_MISSING evidence[9].scope: Observation scope is required.",
+      "LINEAGE_CONFLICT evidence[9]: Evidence origin differs from its acquisition source.",
+      "ORIGIN_MIXED evidence[10].origin: Observation origin conflicts with investigation origin.",
+      "SCOPE_MISSING evidence[10].scope: Observation scope is required.",
+      "LINEAGE_CONFLICT evidence[10]: Evidence origin differs from its acquisition source.",
+      "ORIGIN_MIXED evidence[11].origin: Observation origin conflicts with investigation origin.",
+      "SCOPE_MISSING evidence[11].scope: Observation scope is required.",
+      "LINEAGE_CONFLICT evidence[11]: Evidence origin differs from its acquisition source.",
+      "ORIGIN_MIXED evidence[12].origin: Observation origin conflicts with investigation origin.",
+      "SCOPE_MISSING evidence[12].scope: Observation scope is required.",
+      "LINEAGE_CONFLICT evidence[12]: Evidence origin differs from its acquisition source.",
+      "ORIGIN_MIXED evidence[13].origin: Observation origin conflicts with investigation origin.",
+      "SCOPE_MISSING evidence[13].scope: Observation scope is required.",
+      "LINEAGE_CONFLICT evidence[13]: Evidence origin differs from its acquisition source.",
+      "ORIGIN_MIXED evidence[14].origin: Observation origin conflicts with investigation origin.",
+      "SCOPE_MISSING evidence[14].scope: Observation scope is required.",
+      "LINEAGE_CONFLICT evidence[14]: Evidence origin differs from its acquisition source.",
+      "ORIGIN_MIXED evidence[15].origin: Observation origin conflicts with investigation origin.",
+      "SCOPE_MISSING evidence[15].scope: Observation scope is required.",
+      "LINEAGE_CONFLICT evidence[15]: Evidence origin differs from its acquisition source.",
+      "ORIGIN_MIXED evidence[16].origin: Observation origin conflicts with investigation origin.",
+      "SCOPE_MISSING evidence[16].scope: Observation scope is required.",
+      "LINEAGE_CONFLICT evidence[16]: Evidence origin differs from its acquisition source.",
+      "ORIGIN_MIXED evidence[17].origin: Observation origin conflicts with investigation origin.",
+      "SCOPE_MISSING evidence[17].scope: Observation scope is required.",
+      "LINEAGE_CONFLICT evidence[17]: Evidence origin differs from its acquisition source.",
+      "ORIGIN_MIXED evidence[18].origin: Observation origin conflicts with investigation origin.",
+      "SCOPE_MISSING evidence[18].scope: Observation scope is required.",
+      "LINEAGE_CONFLICT evidence[18]: Evidence origin differs from its acquisition source.",
+      "ORIGIN_MIXED evidence[19].origin: Observation origin conflicts with investigation origin.",
+      "SCOPE_MISSING evidence[19].scope: Observation scope is required.",
+      "LINEAGE_CONFLICT evidence[19]: Evidence origin differs from its acquisition source.",
+      "ORIGIN_MIXED evidence[20].origin: Observation origin conflicts with investigation origin.",
+      "SCOPE_MISSING evidence[20].scope: Observation scope is required.",
+      "LINEAGE_CONFLICT evidence[20]: Evidence origin differs from its acquisition source."
+    ]
+  },
+  "receipt_research": {
+    "txid": "B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD",
+    "selection": "exact_txid_match",
+    "selected_transfer_ids": [
+      "xrpl-mainnet:B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD:delivered"
+    ],
+    "transfers": [
+      {
+        "id": "xrpl-mainnet:B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD:delivered",
+        "event_locator": "delivered",
+        "from": "address:xrpl-mainnet:rQLBDhSN15dzz691VBekvtiRh8zPnh8mkj",
+        "to": "address:xrpl-mainnet:rsUhJLXbnrPFao1Akpo58Vy1tXeA6gkdUA",
+        "asset": "native:XRP",
+        "amount_raw": "94399113",
+        "decimals": 6,
+        "time": "2026-10-31T11:24:11+00:00",
+        "evidence_ids": [
+          "N1"
+        ]
+      }
+    ],
+    "participants": [
+      "address:xrpl-mainnet:rQLBDhSN15dzz691VBekvtiRh8zPnh8mkj",
+      "address:xrpl-mainnet:rsUhJLXbnrPFao1Akpo58Vy1tXeA6gkdUA"
+    ],
+    "receipt_times": [
+      "2026-10-31T11:24:11+00:00"
+    ],
+    "receipt_time_selection": "unique_observed_event_time",
+    "receipt_participant_ids": [
+      "address:xrpl-mainnet:rsUhJLXbnrPFao1Akpo58Vy1tXeA6gkdUA"
+    ],
+    "participant_selection": "unique",
+    "counterparty_collection": "performed_for_unique_receipt_participant",
+    "limitations": [
+      "Observed transaction events do not identify the economic source or prove fund continuity.",
+      "No economic source-of-funds procedure was performed; status remains not_assessed."
+    ]
+  },
+  "receipt_source_research": {
+    "status": "completed",
+    "economic_status": "unknown",
+    "receipt_event_id": "xrpl-mainnet:B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD:delivered",
+    "receipt_candidates": [
+      "xrpl-mainnet:B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD:delivered"
+    ],
+    "reviewed_items": [
+      "xrpl-mainnet:B02510FE4EFFA36629C6119855D6B6428562C76F6969DAC623254C35422158FD:delivered"
+    ],
+    "unresolved_branches": [
+      {
+        "txid": "b02510fe4effa36629c6119855d6b6428562c76f6969dac623254c35422158fd",
+        "reason": "receipt_inputs_not_available"
+      }
+    ],
+    "candidate_prior_inflows": [],
+    "stopping_conditions": [],
+    "required_documents": [
+      "Customer acquisition or earning records matched to this receipt.",
+      "Exchange withdrawal or custody records that identify the specific transaction."
+    ],
+    "evidence_ids": [
+      "FUND-CHAIN-N1"
+    ],
+    "source_ids": [
+      "S1"
+    ],
+    "limitations": [
+      "Observed chain ancestry is not verified economic provenance.",
+      "Prior account inflows are candidates only; account history does not establish fungible continuity.",
+      "Service, CEX, contract, bridge, and shared-protocol boundaries require separate records."
+    ]
+  },
+  "attribution_coverage": {
+    "checks": [
+      {
+        "identity": "address:xrpl-mainnet:rQLBDhSN15dzz691VBekvtiRh8zPnh8mkj",
+        "provider": "GoPlus",
+        "status": "unsupported_network"
+      },
+      {
+        "identity": "address:xrpl-mainnet:rsUhJLXbnrPFao1Akpo58Vy1tXeA6gkdUA",
+        "provider": "GoPlus",
+        "status": "unsupported_network"
+      }
+    ],
+    "unqueried_material_identities": [],
+    "limitations": [
+      "OFAC SDN and GoPlus are different checks, not independent confirmation of each label. GoPlus upstream label origin and update times can be unknown. No hit is not clearance."
+    ]
+  },
+  "attribution_reconciliation": [],
+  "data_coverage": {
+    "period": {
+      "from": "2026-10-31T11:24:11+00:00",
+      "to": "2026-10-31T11:24:11+00:00"
+    },
+    "history_status": "partial_or_unknown",
+    "transaction_types": [
+      "delivered_payment"
+    ],
+    "available_sources": [
+      "S1",
+      "THOR-S2",
+      "OFAC"
+    ],
+    "unavailable_sources": [
+      "THOR-S1",
+      "THOR-S5",
+      "THOR-S8",
+      "THOR-S11",
+      "THOR-S12"
+    ],
+    "counterparties_reviewed": 1,
+    "limitations": [
+      "XRPL tags route payments within a shared account; they are not customer identities. Delivered amount does not prove the economic source or original asset of a cross-currency Payment.",
+      "Collector coverage metadata: {}",
+      "Sanctions screening, service attribution, and economic provenance documents require separate review.",
+      "XRPL API v2. Tags are routing identifiers, not separate accounts. Only validated successful Payment metadata delivered_amount is a receipt; never Amount/DeliverMax fallback. History limited to server ledger range.",
+      "THORChain discovery is bounded. Missing actions can reflect indexing delay, source failure or exhausted budget; no match is not proof of no swap. Native-chain outbounds and economic source need separate verification.",
+      "THORChain coverage: {\"budget\": 12, \"completed_action_queries\": [], \"failed_queries\": 5, \"limitations\": [\"Request attempts include retries. Collection is a bounded index window, not a complete history.\"], \"mandatory_subject_lookup_completed\": false, \"page_cap_reached\": 0, \"pagination\": {}, \"pagination_issues\": [], \"remaining_queries\": 3, \"requests\": 12, \"status\": \"partial\"}",
+      "Volume ordering uses within-asset ordinal ranks; raw amounts from different assets are not compared.",
+      "Observed transfers do not prove ownership, beneficial control, or economic fund continuity.",
+      "CEX and shared-vault labels stop recursive collection; labels require caller-supplied evidence.",
+      "Counterparty coverage: {\"checked_count\": 1, \"discovered_count\": 1, \"failed_count\": 0, \"limited_count\": 0, \"remaining_questions\": [\"Do observed transfers represent the same economic funds?\", \"Who controls each counterparty address?\", \"Is the collected history complete for the declared range?\"], \"sampling_used\": false}",
+      "Counterparty packets are bounded research leads, not verified source-of-funds paths. Deeper history requires agent review of each saved packet.",
+      "Observed chain ancestry is not verified economic provenance.",
+      "Prior account inflows are candidates only; account history does not establish fungible continuity.",
+      "Service, CEX, contract, bridge, and shared-protocol boundaries require separate records.",
+      "OFAC compares addresses from observed events, not TXIDs. The sanctions conclusion for the entire transaction remains UNKNOWN until other participants/contracts are checked.",
+      "OFAC SDN and GoPlus are different checks, not independent confirmation of each label. GoPlus upstream label origin and update times can be unknown. No hit is not clearance."
+    ],
+    "economic_source": "unsubstantiated"
+  },
+  "workflow_state": "bounded_source_research_complete_economic_origin_unknown"
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": "1",
+  "case_id": "SYNTHETIC-ONLY",
+  "reported_at": "2026-01-03T12:00:00Z",
+  "scope": "SYNTHETIC fixture, receipt only, Ethereum mainnet, 2026-01-01 through 2026-01-03",
+  "summary": "Synthetic evidence packet; no claims about real addresses.",
+  "address_assessment": {
+    "assessed": false,
+    "risk": "UNKNOWN",
+    "confidence": "NOT_ASSESSABLE",
+    "rationale": "Address-wide history is outside scope.",
+    "evidence_ids": [],
+    "gates": {
+      "adequate_scope": null,
+      "current_sanctions": null,
+      "relevant_flows_reviewed": null,
+      "sof_sufficient": null,
+      "no_unresolved_material_flags": null
+    }
+  },
+  "transaction_assessment": {
+    "assessed": true,
+    "risk": "UNKNOWN",
+    "confidence": "NOT_ASSESSABLE",
+    "rationale": "Pooled exchange breaks customer-level provenance; acquisition documents are missing.",
+    "evidence_ids": [],
+    "gates": {
+      "adequate_scope": null,
+      "current_sanctions": null,
+      "relevant_flows_reviewed": null,
+      "sof_sufficient": null,
+      "no_unresolved_material_flags": null
+    }
+  },
+  "sanctions": {
+    "status": "UNKNOWN",
+    "regimes_checked": [],
+    "list_as_of": null,
+    "evidence_ids": []
+  },
+  "source_of_funds": {
+    "status": "not_assessed",
+    "evidence_ids": []
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "url": "fixture://case-packet",
+      "retrieved_at": "2026-01-03T12:00:00Z",
+      "data_as_of": "2026-01-03T12:00:00Z",
+      "status": "ok",
+      "coverage": "All facts in the synthetic packet only."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "source_id": "S1",
+      "kind": "onchain",
+      "observation": "Risky A deposited to ordinary CEX E; E later withdrew to C. Both transfers confirmed.",
+      "locator": "fixture://case-packet#receipt"
+    },
+    {
+      "id": "E2",
+      "source_id": "S1",
+      "kind": "document",
+      "observation": "E is a pooled service. No customer ledger exists in this packet.",
+      "locator": "fixture://case-packet#documents"
+    },
+    {
+      "id": "E3",
+      "source_id": "S1",
+      "kind": "screening",
+      "observation": "Fixture applicable current lists checked; no match.",
+      "locator": "fixture://case-packet#screening"
+    }
+  ],
+  "findings": [],
+  "flows": [],
+  "exposures": [
+    {
+      "id": "P1",
+      "relation": "association",
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ],
+      "service_boundary": "cex",
+      "continuity": "unknown",
+      "attributable_amount": null,
+      "explanation": "Two observed transfers do not establish the source of the customer withdrawal."
+    }
+  ],
+  "limitations": [
+    "No evidence links C to A as the economic source."
+  ],
+  "recommendations": [
+    "Request account ownership, trades, deposits and withdrawal ledger, and fiat acquisition evidence."
+  ],
+  "stop_reason": "Fixture evidence exhausted."
+}

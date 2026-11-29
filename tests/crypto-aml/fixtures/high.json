@@ -1,0 +1,104 @@
+{
+  "schema_version": "1",
+  "case_id": "SYNTHETIC-ONLY",
+  "reported_at": "2026-01-03T12:00:00Z",
+  "scope": "SYNTHETIC fixture, receipt only, Ethereum mainnet, 2026-01-01 through 2026-01-03",
+  "summary": "Synthetic evidence packet; no claims about real addresses.",
+  "address_assessment": {
+    "assessed": false,
+    "risk": "UNKNOWN",
+    "confidence": "NOT_ASSESSABLE",
+    "rationale": "Address-wide history is outside scope.",
+    "evidence_ids": [],
+    "gates": {
+      "adequate_scope": null,
+      "current_sanctions": null,
+      "relevant_flows_reviewed": null,
+      "sof_sufficient": null,
+      "no_unresolved_material_flags": null
+    }
+  },
+  "transaction_assessment": {
+    "assessed": true,
+    "risk": "HIGH",
+    "confidence": "HIGH",
+    "rationale": "Substantial receipt follows a verified hack anchor through a corroborated path.",
+    "evidence_ids": [
+      "E1",
+      "E2"
+    ],
+    "gates": {
+      "adequate_scope": true,
+      "current_sanctions": null,
+      "relevant_flows_reviewed": true,
+      "sof_sufficient": null,
+      "no_unresolved_material_flags": false
+    }
+  },
+  "sanctions": {
+    "status": "UNKNOWN",
+    "regimes_checked": [],
+    "list_as_of": null,
+    "evidence_ids": []
+  },
+  "source_of_funds": {
+    "status": "not_assessed",
+    "evidence_ids": []
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "url": "fixture://case-packet",
+      "retrieved_at": "2026-01-03T12:00:00Z",
+      "data_as_of": "2026-01-03T12:00:00Z",
+      "status": "ok",
+      "coverage": "All facts in the synthetic packet only."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "source_id": "S1",
+      "kind": "onchain",
+      "observation": "Fixture receipt is confirmed.",
+      "locator": "fixture://case-packet#receipt"
+    },
+    {
+      "id": "E2",
+      "source_id": "S1",
+      "kind": "document",
+      "observation": "Fixture official incident report attributes the source to stolen funds; two chronological transfers are verified with no pooled service.",
+      "locator": "fixture://case-packet#documents"
+    },
+    {
+      "id": "E3",
+      "source_id": "S1",
+      "kind": "screening",
+      "observation": "Fixture applicable current lists checked; no match.",
+      "locator": "fixture://case-packet#screening"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "statement": "The fixture receipt has a substantiated hack source.",
+      "epistemic": "fact",
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ],
+      "alternatives": [
+        "No pooled service appears in the fixture."
+      ]
+    }
+  ],
+  "flows": [],
+  "exposures": [],
+  "limitations": [
+    "No assessment of unrelated address history."
+  ],
+  "recommendations": [
+    "Have an authorized reviewer decide within the declared scope."
+  ],
+  "stop_reason": "Fixture evidence exhausted."
+}

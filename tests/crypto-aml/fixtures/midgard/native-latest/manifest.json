@@ -1,0 +1,58 @@
+{
+  "claims_scope": "Raw public endpoint responses only. Bitcoin spend status is based on the outspend response; transaction confirmation and recipient history are based on the saved transaction and address-history responses.",
+  "collection_completed_utc": "2026-10-31T11:47:25.503357+00:00",
+  "collection_started_utc": "2026-10-31T11:47:22.683637+00:00",
+  "max_requests": 4,
+  "recipient_address": "bc1qtgk8xzjcf3n950ccmlelu9zhhpdgnc0ya0vny2",
+  "request_count": 4,
+  "requests": [
+    {
+      "artifact": "crypto-aml/tests/live-v15/native-latest/bitcoin-outbound-transaction.json",
+      "bytes": 6505,
+      "content_type": "application/json",
+      "http_status": 200,
+      "method": "GET",
+      "request_started_utc": "2026-10-31T11:47:22.683648+00:00",
+      "response_received_utc": "2026-10-31T11:47:23.355707+00:00",
+      "sha256": "64088175afc2bb6ca2e297c16cc711d890fe3b07c2587647b163dc5eb0ec38ec",
+      "url": "https://blockstream.info/api/tx/17D7796ED24A7AFF657EA1F1BB6C7FE10D5F65DE29702B9E80D97DB01675B152"
+    },
+    {
+      "artifact": "crypto-aml/tests/live-v15/native-latest/bitcoin-outspend-vout-0.json",
+      "bytes": 250,
+      "content_type": "application/json",
+      "http_status": 200,
+      "method": "GET",
+      "request_started_utc": "2026-10-31T11:47:23.357594+00:00",
+      "response_received_utc": "2026-10-31T11:47:24.088420+00:00",
+      "sha256": "51a54ea9882ebaf8ab2d42d38ed272f8403a3a7da8ad73eccdd83dc3fe579598",
+      "url": "https://blockstream.info/api/tx/17D7796ED24A7AFF657EA1F1BB6C7FE10D5F65DE29702B9E80D97DB01675B152/outspend/0"
+    },
+    {
+      "artifact": "crypto-aml/tests/live-v15/native-latest/bitcoin-recipient-confirmed-history.json",
+      "bytes": 7987,
+      "content_type": "application/json",
+      "http_status": 200,
+      "method": "GET",
+      "request_started_utc": "2026-10-31T11:47:24.090904+00:00",
+      "response_received_utc": "2026-10-31T11:47:24.851944+00:00",
+      "sha256": "4272598657e83969a00522602d8d818b0aac761b09a82004c03f52b83a169cfb",
+      "url": "https://blockstream.info/api/address/bc1qtgk8xzjcf3n950ccmlelu9zhhpdgnc0ya0vny2/txs"
+    },
+    {
+      "artifact": "crypto-aml/tests/live-v15/native-latest/bitcoin-spending-transaction.json",
+      "bytes": 1479,
+      "content_type": "application/json",
+      "http_status": 200,
+      "method": "GET",
+      "request_started_utc": "2026-10-31T11:47:24.853337+00:00",
+      "response_received_utc": "2026-10-31T11:47:25.502090+00:00",
+      "sha256": "0cd82b5bfccf0f3636c4b3028a0022d708b9492621ebd5f59fc8820a6468748a",
+      "url": "https://blockstream.info/api/tx/c585fee31c903038530c947240ccf5cab75a9a7f98d005f614f9af37bb36f408"
+    }
+  ],
+  "schema": "native-latest-live-evidence-v1",
+  "target_output_index": 0,
+  "target_transaction_id": "17D7796ED24A7AFF657EA1F1BB6C7FE10D5F65DE29702B9E80D97DB01675B152",
+  "transport": "Python urllib.request; HTTPS with default certificate verification; timeout=15 seconds per request"
+}
