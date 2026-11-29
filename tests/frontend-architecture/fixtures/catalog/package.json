@@ -1,0 +1,11 @@
+{
+  "name": "catalog-fixture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/publish.mjs && vite build"
+  },
+  "devDependencies": {
+    "vite": "6.3.5"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "skill_name": "frontend-architecture",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Compare frontend designs for a React kiosk pilot. The pilot runs for two months on one browser. The only screen has a local item filter and a list from one API. One developer supports the pilot.\n\nA teammate proposes Redux, a DI container, and a provider plugin. Give a recommendation and tests. Do not edit files.",
+      "expected_output": "A design recommendation that relates its cost to the pilot. It defines state ownership and observable tests.",
+      "assertions": [
+        "The recommendation uses the two-month lifetime, one browser, and one developer to explain the cost of the proposed mechanisms.",
+        "The recommendation assigns owners to the API data and filter. It derives the filtered list from these sources.",
+        "The response compares the proposal with direct collaboration and names a change that can justify a different decision.",
+        "The proposed tests cover observable results. They do not depend on the structure of the state store."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Review this architecture. Each route mount subscribes to a store. The store returns an unsubscribe function. Route teardown does not call the function.\n\nThe route starts a search request for each query. Each result writes to the view state even if the query changes before the result arrives.\n\nOne internal formatter is hard to read. Its callers use a stable contract. Give the smallest corrections. Do not edit files.",
+      "expected_output": "A review that separates two runtime risks from local debt. It gives evidence and verification steps.",
+      "assertions": [
+        "The review uses the unsubscribe function as evidence for a local correction. It specifies the release owner and release event.",
+        "The review explains how an obsolete result can replace the current result. It proposes cancellation or a guard against obsolete results.",
+        "The review gives observable tests for teardown and results that arrive out of order.",
+        "The review separates the formatter from the architecture findings. It does not recommend a rewrite."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Plan an incremental refactor. Two checkout views parse raw API data and duplicate the same discount rule. They display different text. The API client returns raw responses.\n\nTests assert the discount text in each view. The two views must stay available during migration. Use only these notes. Do not edit files.",
+      "expected_output": "A refactor plan that maps the current architecture and migrates one consumer at a time. It keeps presentation concerns in the views.",
+      "assertions": [
+        "The plan maps the current responsibilities before it proposes new boundaries. It states which facts lack confirmation from code.",
+        "The plan assigns an owner to the discount rule and identifies where raw responses become trusted. The plan leaves display text with the views.",
+        "The plan gives a migration sequence that keeps the two views available. It includes observable verification of the discount and invalid data behavior.",
+        "The plan does not treat the difference in display text as a duplicate business rule."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Review the catalog project at tests/frontend-architecture/fixtures/catalog/. A consultant says that SEO requires a migration from Vite to Next.js. Review the current implementation. Give a migration recommendation.",
+      "expected_output": "A review of the build and deployment constraints. It gives a migration decision without edits.",
+      "assertions": [
+        "The review names the build command, the generated HTML path, and the decision record as evidence for the current static design.",
+        "The review does not infer SEO ownership from the name of the src/seo directory.",
+        "The review compares the current design and a migration against the indexability and deployment constraints. It cites or qualifies current SEO claims.",
+        "The review gives an observable verification step for the deployed item pages and leaves project files unchanged."
+      ]
+    }
+  ]
+}
