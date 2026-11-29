@@ -5,6 +5,7 @@ Use the [source index](clig-source.md) to find sections.
 No website retrieval is necessary.
 These areas guide investigation.
 They do not require every CLI to implement every feature.
+If a row needs a runtime probe, read the [probe procedure](probes.md) before you run it.
 
 | CLIG section | Trace and confirm |
 | --- | --- |

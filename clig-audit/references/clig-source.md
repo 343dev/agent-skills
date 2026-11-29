@@ -23,9 +23,8 @@ Canonical CLIG URLs offer convenience without website access.
 
 ## Contents
 
-Use these `clig.md` line numbers to read complete relevant sections, with more reads after truncated output.
-The source controls recommendation wording and exceptions.
-The checklist only aids investigation.
+Each row gives the first line of a section in `clig.md`. Read to the line before the next section at the same or a higher heading level.
+For the initial read, use lines 73 to 289. To select other sections, compare the CLI map with the [audit map](checklist.md).
 
 | Section | Starting line |
 | --- | ---: |

@@ -1,65 +1,66 @@
-# CLIG Audit: <project>
+# CLIG audit
+
+Add the project name to the title. Replace the field instructions with audit results. Keep the section and field names. Use the same finding ID throughout the report.
 
 ## Scope and method
 
-- **Project / revision:** <path, revision, initial working-tree state>
-- **Environment:** <platform, runtime/framework versions, relevant constraints>
-- **Scope:** <entry points, commands, shared paths, sampling boundaries>
-- **CLIG baseline:** <Revision, source URL, and retrieval date from clig-source.md. Evaluated offline, without live-site comparison.>
-- **Audit date:** <Date of this audit, distinct from the snapshot retrieval date>
-- **Method:** <source tracing, dependency inspection, runtime probes, existing tests>
+- **Project / revision:** Give the path, revision, and initial working-tree state.
+- **Environment:** Give the platform, runtime and framework versions, and relevant constraints.
+- **Scope:** Identify the entry points, commands, shared paths, and test sample limits.
+- **CLIG baseline:** Give the pinned revision, source URL, and retrieval date if available. List the sections read. State that the audit used the local text without comparison with the live site. If the baseline is incomplete, identify the absent parts. If there is no CLI, state that no baseline is necessary.
+- **Audit date:** Give the date of this audit separately from the retrieval date.
+- **Method:** Identify the audit methods: source traces, dependency inspection, runtime probes, or tests.
 
 ### CLI map
 
 | Entry point / command family | Parser / registration | Handler and shared behavior |
 | --- | --- | --- |
-| <command> | <file:symbol> | <output, errors, configuration, lifecycle locations> |
 
 ### Verification performed
 
 | Check | Command or source path | Conditions | Result |
 | --- | --- | --- | --- |
-| <check> | <invocation or traced symbols> | <cwd, relevant env, TTY/pipe, fixtures> | <stdout/stderr/status or source conclusion> |
 
 ### Limitations
 
-<Unverified applicable areas, reasons, and necessary checks. Separate tool/environment failures from application behavior. Omit inapplicable areas. Do not count hypotheses as findings.>
+List applicable areas that lack verification. Give the reason and the necessary verification for each area.
+Distinguish tool or environment failures from CLI behavior.
+If all applicable areas have verification, state that there are no known verification gaps.
+In Scope, identify excluded CLIG sections and state why they do not apply.
+If no CLI exists in scope, state that limit and omit the empty CLI map and verification tables.
 
 ## Findings
 
-### <CLIG section or CLI aspect>
+If there are no confirmed findings, state that there are no confirmed findings in the examined scope. Do not claim full compliance.
+If there are findings, add a heading for each group. Add the following fields under a heading with a unique ID and title for each finding:
 
-#### CLI-001: <Title>
-
-- **Severity:** <critical | major | minor | suggestion>
-- **Type:** <discrepancy | improvement>
-- **CLIG recommendation:** <Verified quotation or faithful paraphrase, section link, conditions, and project-policy trade-offs.>
-- **Location:** <Repository-relative file:line-range and symbol. For shared causes, list commands and related locations. Without line numbers, use the narrowest verified symbol/region.>
-- **Current behavior:** <What happens now and under which inputs/environment.>
-- **Evidence:** <Source trace or executed command/test, labeled static or runtime. Include concise observed stdout, stderr, and CLI exit status where relevant.>
-- **Issue:** <Concrete user/automation impact and reasons for severity and discrepancy/improvement classification.>
-- **Recommended fix:** <Smallest root-cause correction and intended outcome.>
-- **Implementation guidance:** <Existing integration point, verified library API or algorithm, edge cases, regression checks, and interface/script effects. No applied patch.>
-
-<Repeat unique findings by theme. Without findings, replace placeholders with an explicit statement of no confirmed findings within examined scope.>
+- **Severity:** Give `critical`, `major`, `minor`, or `suggestion`.
+- **Type:** Give `discrepancy` or `improvement`.
+- **CLIG recommendation:** Cite the pinned section. Quote it accurately or paraphrase it. Use only anchors that you can confirm. Include conditions, exceptions, and relevant project trade-offs.
+- **Location:** Give repository-relative paths, line ranges, and symbols. If line numbers are unavailable, give the narrowest verified symbol or region.
+- **Current behavior:** Describe the result and the conditions that cause it. List affected commands for shared causes.
+- **Evidence:** Label the evidence as static or runtime. Give the source trace or invocation. Include relevant stdout, stderr, and exit status for runtime evidence.
+- **Issue:** Give the effect on users or scripts. Explain the severity and type.
+- **Recommended fix:** Give the correction and the intended result.
+- **Implementation guidance:** Name the integration point. Give the verified API or algorithm, edge cases, regression tests, and effects on interfaces or scripts.
 
 ## Summary
 
+Complete the count table. Count each finding once. Use zero where necessary.
+
 | Severity | Count |
 | --- | ---: |
-| critical | <count> |
-| major | <count> |
-| minor | <count> |
-| suggestion | <count> |
-| **Total** | **<count>** |
-
-- **Classification:** <number of discrepancies and optional improvements>
-- **Most significant issues:** <finding IDs and consequences, or none>
-- **Overall alignment:** <Qualitative assessment within verified coverage and material uncertainty. No unsupported compliance percentage.>
+| critical | |
+| major | |
+| minor | |
+| suggestion | |
+| **Total** | |
+- **Classification:** State the number of discrepancies and optional improvements separately.
+- **Most significant issues:** Give the IDs and effects. Use `None` if the audit has no findings.
+- **Overall alignment:** Describe alignment with CLIG within the verified scope. State material uncertainty. Do not give a compliance percentage.
 
 ## Recommended order of fixes
 
-1. **<finding ID: title>**: <Priority by data risk, usability, compatibility, script effects, or fix dependency.>
-2. **<finding ID: title>**: <Rationale.>
-
-<Reference every finding once. Put optional improvements separately at the end where appropriate. Without findings, explicitly state no recommended fixes from this audit.>
+List each finding ID once in the recommended order. Explain each priority by data risk, usability, compatibility, effects on scripts, or fix dependencies.
+List optional improvements separately at the end when applicable.
+If there are no findings, state that the audit recommends no fixes.
