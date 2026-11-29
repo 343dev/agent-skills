@@ -1,0 +1,36 @@
+{
+  "skill_name": "user-scenario-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "For our city library service, make an English task tree only. Members find a known book by title or ISBN, browse by topic, and decide if a book meets their needs. They also reserve an unavailable copy and collect a reserved copy. Do not add services to the scope.",
+      "expected_output": "A task tree that covers the stated member tasks without full scenarios.",
+      "assertions": [
+        "The tree includes every stated task. Collection of a reserved copy is one of these tasks.",
+        "Title and ISBN are two inputs to the same task, not independent user goals.",
+        "The response contains no full scenarios, invented services, or interface steps."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Do a quick audit of this UX document. Rewrite the F-12 scenario. Reply in Russian.\n\nF-12: After a site inspection, the inspector files a signed report in the project archive. The inspector knows the project number and uses it to find the correct archive before the file upload. Project members can access the report after the upload. The mockup has a search field for the project number and an Upload button. It shows a retry button on HTTP 500.\n\nF-13: When a complaint arrives, a supervisor reads the report in the same archive to decide if another inspection is necessary.",
+      "expected_output": "A short audit in Russian that revises F-12 and identifies F-13 as an independent task.",
+      "assertions": [
+        "The audit preserves the source IDs and distinguishes the two goals even though they use the same archive.",
+        "The F-12 revision preserves the trigger, project number, signed document, and availability to project participants.",
+        "The response keeps the retry control and HTTP 500 outside the user scenario and adds no unsupported recovery goal."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Audit and extend these scenarios in English.\n\nS-4: An editor reviews a supplied draft for factual errors before publication. The editor can approve it or request changes. If changes are necessary, the author sends a revised draft for another review.\n\nS-5: A second editor starts the same review from an email link rather than the draft list.\n\nThe product brief also says a records officer must archive the final published copy when publication ends. Do not assume who handles withdrawal or how often it occurs.",
+      "expected_output": "An audit of S-4 and S-5 and a scenario for the archive task that the brief supports.",
+      "assertions": [
+        "The response merges S-5 into S-4 or treats the different entry point as an interface detail, not as an independent scenario.",
+        "The review preserves the editor's two decisions and the handoff back to the author.",
+        "The corrected hierarchy shows the archive task as separate from editorial review.",
+        "The response adds a separate archive scenario for the records officer and invents no withdrawal process."
+      ]
+    }
+  ]
+}
