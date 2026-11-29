@@ -73,7 +73,6 @@ Sources support context, evidence, clear feedback, and reconsideration, not this
 - **Progress and code health:** Optional polish must not delay useful work. Unrelated benefits or vague future promises do not excuse substantial defects. Report concrete maintainability damage even without runtime failure.
 - **Precision and recall:** Omission of low-confidence findings can miss real issues. State material unknowns as focused questions and give an incomplete verdict, do not call them defects or assume safety.
 - **Speed and verification:** Give early notice of major blockers after counterchecks. State unfinished scope. Omit unrelated audits and repeated automation.
-- **Portability and invocation control:** This method supports different agents and explicit user invocation. `disable-model-invocation: true` expresses this on supporting hosts, it is not in the base Agent Skills specification. Use host controls for manual-only invocation.
 
 ## Updating this skill
 

@@ -1,7 +1,7 @@
 ---
 name: crypto-aml
 description: >-
-  Investigate public cryptocurrency addresses, TXIDs and Source of Funds. Use for AML, KYT, sanctions, suspicious receipts, fraud, stolen funds, wallet checks, CEX boundaries and THORChain routes. Supports BTC, EVM, TRON and XRP Ledger. Produce a local report with evidence, a graph and explicit coverage limits.
+  Investigate public cryptocurrency addresses, transactions, and the source of funds. Use this skill to assess sanctions, fraud, or exposure to stolen funds. Identify exchange boundaries and trace supported THORChain routes. Supports Bitcoin, EVM networks, TRON, and XRP Ledger. Produce a local HTML report with evidence, a transaction graph, and coverage limits.
 compatibility: Python 3.10 or later and dependencies from requirements.txt. Use network tools for live investigations. No paid API is mandatory.
 metadata:
   version: "2.0"

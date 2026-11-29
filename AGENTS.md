@@ -1,5 +1,14 @@
 # Repository Instructions
 
+## Skill format
+
+Use the format in the [Agent Skills specification](https://agentskills.io/specification) for each published skill.
+Use only fields and structures that the specification defines, with one exception.
+Use `disable-model-invocation: true` in `SKILL.md` if the skill is for manual use only.
+Agents that do not support this field can ignore it.
+Do not include other agent-specific instructions, commands, or configuration in published skills or their documentation.
+Do not require features that only a specific agent provides.
+
 ## Language
 
 Write all repository text in English.

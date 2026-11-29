@@ -13,5 +13,3 @@ This repository contains reusable skills in the [Agent Skills](https://agentskil
 - [perfect-code-review](./perfect-code-review/): Reviews proposed changes by risk. Challenges findings with counterevidence. Rates severity, merge impact, and confidence separately. Permits zero findings.
 - [reviewable-commits](./reviewable-commits/): Plans and creates small, independently reviewable commits from conversation context and working-tree changes. Orders commits by dependency. Preserves corrective commits and review history.
 - [user-scenario-design](./user-scenario-design/): Creates, organizes, and audits user scenarios for interactive digital products. Separates goals from interface implementation. Builds task hierarchies and distinguishes scenarios, subscenarios, and variants.
-
-Invoke `clig-audit`, `frontend-architecture`, `perfect-code-review`, and `user-scenario-design` explicitly.

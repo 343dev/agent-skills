@@ -1,6 +1,6 @@
 ---
 name: frontend-architecture
-description: Explicitly invoke to design or review frontend architecture, assess risks, decide boundaries and state ownership, compare approaches, or plan an architectural refactor.
+description: Design and review frontend architecture. Use this skill to assess risks, define boundaries and state ownership, compare designs, or plan an architectural refactor.
 disable-model-invocation: true
 ---
 

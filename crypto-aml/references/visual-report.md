@@ -2,7 +2,7 @@
 
 Before populating a report, read [localization and analytics](localization-analytics.md) for language resolution, required presentation fields, chart semantics and summary/full printing. Read [attribution](attribution.md) when adding provider labels.
 
-## Workflow in Pi
+## HTML report procedure
 
 Use the existing workflow/risk/exposure methodology. Additional sequence for HTML:
 

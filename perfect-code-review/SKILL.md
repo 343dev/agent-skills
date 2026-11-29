@@ -1,6 +1,6 @@
 ---
 name: perfect-code-review
-description: Review pull requests and merge requests, commits, diffs, patches, branch changes, and recently modified code. Find verified, actionable problems with minimal noise. Use for code reviews when the user invokes this skill.
+description: Review pull requests and merge requests, commits, diffs, patches, branch changes, and recently modified code. Find verified, actionable problems with minimal noise.
 disable-model-invocation: true
 ---
 
