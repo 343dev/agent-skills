@@ -48,26 +48,30 @@ An old parser mishandles one input. The change edits nearby comments and does no
 
 **Decision:** Omit the parser bug from this review. If the change instead routes newly supported inputs through that parser, show the new call path. Report the newly activated failure at the changed call site and cite the parser as supporting context.
 
-## 7. Approval or incomplete review
+## 7. Reports with and without findings
 
-For a fully examined, bounded change, relevant test evidence and counterchecks support the contract. No candidate survives:
+A patch adds a release job. The job ignores archive errors and reports success even when the release archive is absent. The repository requires a valid archive before release.
 
 ```text
-Verdict: APPROVE
-Scope: <actual base>..<actual head>; changed parser and its callers/tests.
-No actionable findings.
-Checks: <actual targeted test command and result>.
+Verdict: REQUEST CHANGES
+Scope: Supplied release job patch and archive contract.
+Findings:
+- [High | blocking | confidence: high] Release can succeed without an archive: release.py:41
+  The release job ignores archive errors. A failed archive operation leaves no artifact but still marks the release complete. Return the archive error before the job marks the release complete.
+Checks: Static inspection only.
 ```
 
 For a patch with a changed authorization call, middleware is unavailable, and you cannot establish the enforced policy:
 
 ```text
 Verdict: COMMENT
-Scope: supplied patch; shared middleware unavailable.
-No actionable findings.
-Checks: Static inspection only; runnable project not supplied.
+Scope: Supplied patch. Shared middleware unavailable.
+Findings: No actionable findings.
+Checks: Static inspection only.
 Limitations / questions: Does the shared middleware enforce resource ownership
 for this route? Its implementation or contract is needed to assess access safety.
 ```
 
-The second result is not approval. It does not claim an authorization bypass. Do not hide material missing evidence under a confident verdict.
+The second report does not recommend approval or claim an authorization bypass. Do not hide material missing evidence under a confident verdict.
+
+Read `references/risk-checks.md` when a decision above depends on a contract or control.
