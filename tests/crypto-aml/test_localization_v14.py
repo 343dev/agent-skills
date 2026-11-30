@@ -13,6 +13,7 @@ from localization import catalog, localized_view, missing_localizations, resolve
 from localize_report import apply_tasks, export_tasks
 from make_demos import build
 from render_report import render
+from test_integrity_v17 import real_record
 
 
 class LocalizationV14Tests(unittest.TestCase):
@@ -70,6 +71,51 @@ class LocalizationV14Tests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'incomplete'):
             apply_tasks(report, task)
         self.assertEqual(report, before)
+
+    def test_cli_exports_unique_tasks_and_publishes_localized_review(self):
+        def cli(script, *args):
+            return subprocess.run([sys.executable, str(ROOT / 'scripts' / script), *map(str, args)],
+                                  text=True, capture_output=True, check=True).stdout.strip()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            case = Path(tmp)
+            reviewed = case / 'reviewed.json'
+            analyzed = case / 'analyzed.json'
+            localized = case / 'localized.json'
+            existing = case / 'localization-task.json'
+            package = case / 'package'
+            existing.write_bytes(b'{"language":"de"}\n')
+            report = real_record()
+            report['summary'] = 'Reviewed summary for this case.'
+            reviewed.write_text(json.dumps(report), encoding='utf-8')
+            cli('analyze.py', '--input', reviewed, '--output', analyzed)
+
+            args = ('export', '--input', analyzed, '--language', 'de')
+            first = Path(cli('localize_report.py', *args))
+            task_path = Path(cli('localize_report.py', *args))
+            self.assertEqual(first.parent, case.resolve())
+            self.assertEqual(task_path.parent, case.resolve())
+            self.assertNotEqual(first, task_path)
+            self.assertEqual(first.read_bytes(), task_path.read_bytes())
+            with self.assertRaises(subprocess.CalledProcessError) as error:
+                cli('localize_report.py', *args, '--output', existing)
+            self.assertEqual(error.exception.returncode, 2)
+            self.assertEqual(existing.read_bytes(), b'{"language":"de"}\n')
+
+            task = json.loads(task_path.read_text(encoding='utf-8'))
+            self.assertIn(report['summary'], task['text'])
+            task['ui'] = dict.fromkeys(task['ui'], 'Prüfung')
+            task['text'] = dict.fromkeys(task['text'], 'Geprüfter Bericht')
+            task_path.write_text(json.dumps(task), encoding='utf-8')
+            cli('localize_report.py', 'apply', '--input', analyzed, '--task', task_path, '--output', localized)
+            cli('review.py', 'validate', localized)
+            cli('publish.py', '--input', localized, '--base-dir', case, '--out', package)
+            cli('evidence_package.py', package)
+            result = json.loads((package / 'investigation.json').read_text(encoding='utf-8'))
+            self.assertEqual(result['presentation']['language'], 'de')
+            self.assertEqual(result['summary'], report['summary'])
+            self.assertEqual(result['evidence'], json.loads(analyzed.read_text(encoding='utf-8'))['evidence'])
+            self.assertIn('Geprüfter Bericht', (package / 'report.html').read_text(encoding='utf-8'))
 
     def test_cli_exports_and_applies(self):
         with tempfile.TemporaryDirectory() as tmp:

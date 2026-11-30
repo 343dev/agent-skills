@@ -4,6 +4,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 from localization import CATALOGS, missing_localizations, resolve_language
 
@@ -68,7 +69,8 @@ def main(argv=None):
     export = commands.add_parser('export', help='Export a blank translation task.')
     export.add_argument('--input', type=Path, required=True)
     export.add_argument('--language', required=True)
-    export.add_argument('--output', type=Path, required=True)
+    export.add_argument('--output', type=Path,
+                        help='New task path. Without this option, the command creates a unique task file beside the input file.')
     apply = commands.add_parser('apply', help='Apply an agent-completed translation task.')
     apply.add_argument('--input', type=Path, required=True)
     apply.add_argument('--task', type=Path, required=True)
@@ -80,10 +82,22 @@ def main(argv=None):
             result = export_tasks(report, resolve_language(args.language))
         else:
             result = apply_tasks(report, json.loads(args.task.read_text(encoding='utf-8')))
-        with args.output.open('x', encoding='utf-8') as stream:
-            json.dump(result, stream, ensure_ascii=False, indent=2)
-            stream.write('\n')
-        print(args.output.resolve())
+        content = json.dumps(result, ensure_ascii=False, indent=2) + '\n'
+        if args.output is None:
+            stream = NamedTemporaryFile(mode='w', encoding='utf-8', dir=args.input.parent,
+                                        prefix='localization-task-', suffix='.json', delete=False)
+            output = Path(stream.name)
+            try:
+                with stream:
+                    stream.write(content)
+            except OSError:
+                output.unlink(missing_ok=True)
+                raise
+        else:
+            output = args.output
+            with output.open('x', encoding='utf-8') as stream:
+                stream.write(content)
+        print(output.resolve())
         return 0
     except (OSError, ValueError, TypeError, KeyError) as error:
         print(str(error), file=sys.stderr)

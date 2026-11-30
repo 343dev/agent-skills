@@ -5,7 +5,7 @@ The utilities use no private keys, wallet connections, write-RPC, transactions o
 
 ## investigate.py — complete preliminary report
 
-`python scripts/investigate.py --network tron --address PUBLIC_ADDRESS --out NEW_CASE_DIR`
+`python scripts/investigate.py --language en --network tron --address PUBLIC_ADDRESS --out NEW_CASE_DIR`
 
 For a TXID, use --txid; specify the EVM network explicitly. Outputs are collection/raw artifacts, normalized investigation.json and report.html. By default, one OFAC snapshot screens observed addresses; --skip-sanctions leaves UNKNOWN, --ofac-xml uses a local snapshot with unverified freshness. A TXID is not compared with an address list. Counterparty matches do not designate the recipient as sanctioned. Every run uses a new directory.
 

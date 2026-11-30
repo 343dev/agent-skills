@@ -12,14 +12,16 @@ Use the standalone CLI to create a task from a source report. The task lists eve
 
 ```sh
 python scripts/localize_report.py export \
-  --input investigation.json --language es-MX --output es-MX-task.json
+  --input investigation.json --language es-MX
 ```
 
-An agent or qualified translator completes values in `ui` and `text`, while leaving task keys and source values unchanged. Then apply the completed task:
+The command creates a unique task file beside the input file. It prints the absolute path of the task file. If you specify `--output`, the path must not exist.
+
+Complete the values in `ui` and `text`. Keep task keys and source values unchanged. Set `TASK_PATH` to the path that the export command prints. Apply the completed task to the same source report:
 
 ```sh
 python scripts/localize_report.py apply \
-  --input investigation.json --task es-MX-task.json \
+  --input investigation.json --task "$TASK_PATH" \
   --output investigation-es-MX.json
 ```
 
