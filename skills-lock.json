@@ -1,6 +1,13 @@
 {
   "version": 2,
   "skills": {
+    "model-lab": {
+      "source": "rakshazi/model-lab",
+      "commit": "8c6610f9f073f02f6a01cb8d121414fd07d04947",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "505966038a4b85bba1c6e2f635f4fca96357842159d63e36fe1a96dd72728129"
+    },
     "skill-creator": {
       "source": "anthropics/skills",
       "sourceType": "github",
