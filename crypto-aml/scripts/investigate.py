@@ -141,7 +141,7 @@ def _receipt_selection(report, txid):
     return events, participants, recipients
 
 
-def investigate_counterparties(report, directory, args):
+def investigate_counterparties(report, directory, args, *, fetcher=None):
     """Validate and integrate bounded packets without inferring fund allocation."""
     from counterparties import investigate as rank
     from collection import Collector, btc_address, tron_address, xrpl, evm_history
@@ -375,7 +375,8 @@ def investigate_counterparties(report, directory, args):
         from attribution import screen_goplus
         for i,row in enumerate(investigation['counterparties']):
             address=addresses.get(row['address'],row['address'])
-            screen_goplus(report,root/('goplus-'+str(i)),address,args.network,source_id='GOPLUS-CP-'+str(i))
+            screen_goplus(report,root/('goplus-'+str(i)),address,args.network,source_id='GOPLUS-CP-'+str(i),
+                          **({'fetcher': fetcher} if fetcher is not None else {}))
 
 
 def collect_btc_ancestry(report, directory, *, mode='standard', replay=None):
@@ -571,7 +572,7 @@ def main(argv=None):
         else:
             report['limitations'].append('Cross-chain protocol discovery was not queried.')
         if not args.skip_counterparties and (args.address or args.txid):
-            investigate_counterparties(report,args.out,args)
+            investigate_counterparties(report,args.out,args,fetcher=fetcher)
         else:
             report['limitations'].append('Counterparty history expansion was not queried.')
         if report.get('protocol_actions'):

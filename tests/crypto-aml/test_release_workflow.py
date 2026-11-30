@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 from urllib.request import Request
 from zipfile import ZipFile
 
@@ -13,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[2] / 'crypto-aml'
 sys.path.insert(0, str(ROOT / 'scripts'))
 from analyze import analyze
 from collect import OFAC_URL
+from collection import EVM
 from evidence_package import PackageError, unpack_zip, validate_package
 from http_replay import HTTPReplay, ReplayMiss
 from investigation_record import new_record
@@ -58,6 +60,68 @@ class WorkflowTests(unittest.TestCase):
             (root / 'response.json').write_bytes(b'{}\n')
             with self.assertRaises(PackageError):
                 replay(request)
+
+    def test_goplus_counterparty_replay_never_uses_the_network(self):
+        subject = '0x' + '1' * 40
+        peer = '0x' + '2' * 40
+        txid = '0x' + 'a' * 64
+        block_hash = '0x' + 'b' * 64
+        tx = {'hash': txid, 'from': subject, 'to': peer, 'value': '0x1',
+              'blockHash': block_hash, 'blockNumber': '0x1', 'blockTimestamp': '0x67748580'}
+        block = {'number': '0x1', 'hash': block_hash, 'timestamp': tx['blockTimestamp'], 'transactions': [tx]}
+        receipt = {'transactionHash': txid, 'blockHash': block_hash, 'status': '0x1', 'logs': []}
+        url = EVM['ethereum'][1]
+        transfer_topic = '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef'
+        account_topic = '0x' + '0' * 24 + subject[2:]
+        topics_in = [transfer_topic, None, account_topic]
+        topics_out = [transfer_topic, account_topic]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            responses = []
+
+            def save(endpoint, data, request=None):
+                artifact = f'response-{len(responses)}.json'
+                body = json.dumps(data).encode()
+                (root / artifact).write_bytes(body)
+                row = {'url': endpoint, 'http_status': 200, 'artifact': artifact, 'bytes': len(body),
+                       'retrieved_at': '2025-01-01T00:00:00Z', 'sha256': hashlib.sha256(body).hexdigest()}
+                if request is not None:
+                    row.update(method='POST', body_sha256=hashlib.sha256(json.dumps(request).encode()).hexdigest())
+                responses.append(row)
+
+            for method, params, value in (
+                ('eth_chainId', [], '0x1'),
+                ('eth_blockNumber', [], '0x1'),
+                ('eth_getBlockByNumber', ['0x1', True], block),
+                ('eth_getTransactionReceipt', [txid], receipt),
+                ('eth_getLogs', [{'fromBlock': '0x1', 'toBlock': '0x1', 'topics': topics_in}], []),
+                ('eth_getLogs', [{'fromBlock': '0x1', 'toBlock': '0x1', 'topics': topics_out}], []),
+            ):
+                save(url, {'jsonrpc': '2.0', 'id': 1, 'result': value},
+                     {'method': method, 'params': params, 'jsonrpc': '2.0', 'id': 1})
+
+            manifest = root / 'replay.json'
+            for replay_hit in (False, True):
+                with self.subTest(replay_hit=replay_hit):
+                    if replay_hit:
+                        save(f'https://api.gopluslabs.io/api/v1/address_security/{peer}?chain_id=1',
+                             {'code': 1, 'result': {}})
+                    manifest.write_text(json.dumps({'responses': responses}))
+                    out = root / f'case-{replay_hit}'
+                    with patch('socket.getaddrinfo', side_effect=AssertionError('Unexpected network request')) as dns, \
+                         patch('socket.socket', side_effect=AssertionError('Unexpected socket')) as socket, \
+                         patch('attribution.time.sleep'):
+                        self.assertEqual(main(['--network', 'ethereum', '--address', subject, '--history', 'scan',
+                            '--blocks', '1', '--language', 'en', '--out', str(out), '--goplus',
+                            '--replay', str(manifest), '--skip-cross-chain', '--skip-sanctions']), 0)
+                    dns.assert_not_called()
+                    socket.assert_not_called()
+                    source = json.loads((out / 'counterparties/goplus-0/source.json').read_text())
+                    self.assertIn(peer, source['url'])
+                    self.assertEqual(source['origin'], 'RECORDED_HTTP')
+                    self.assertEqual(source['status'], 'ok' if replay_hit else 'unavailable')
+                    if not replay_hit:
+                        self.assertEqual(source['replay_status'], 'not_in_manifest')
 
     def test_saved_xrp_route_through_main_pipeline(self):
         manifest = os.environ.get('CRYPTO_AML_REPLAY_MANIFEST')
